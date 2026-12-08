@@ -1,5 +1,7 @@
 "use client";
 
+import { generateFloorPlanRooms, type RoomRect } from "@/lib/simulatorData";
+
 interface House2DPlanProps {
   width: number;
   length: number;
@@ -8,6 +10,13 @@ interface House2DPlanProps {
   bedrooms: number;
   bathrooms: number;
 }
+
+const ROOM_FILL: Record<RoomRect["type"], string> = {
+  bedroom: "#F7F6F0",
+  bathroom: "#E0F2FE",
+  kitchen: "#FFF7F0",
+  living: "#FFFFFF",
+};
 
 export default function House2DPlan({
   width,
@@ -35,6 +44,8 @@ export default function House2DPlan({
   const houseX = landX + (landPxW - housePxW) / 2;
   const houseY = landY + (landPxH - housePxH) * 0.45;
 
+  const rooms = generateFloorPlanRooms(width, length, bedrooms, bathrooms);
+
   const colsX = Math.max(3, Math.ceil(width / 3) + 1);
   const colsZ = Math.max(3, Math.ceil(length / 3) + 1);
 
@@ -50,7 +61,7 @@ export default function House2DPlan({
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[#073F32]/15 bg-white">
-      <div className="flex items-center justify-between border-b border-[#073F32]/10 bg-[#F7F6F0] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#073F32]/10 bg-[#F7F6F0] px-4 py-3">
         <div>
           <h3 className="text-sm font-extrabold text-[#073F32]">
             Denah Ruangan &amp; Posisi di Tanah (2D)
@@ -60,7 +71,7 @@ export default function House2DPlan({
           </p>
         </div>
         <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-[#073F32]">
-          {width}m × {length}m
+          {bedrooms} KT • {bathrooms} KM • {width}m × {length}m
         </span>
       </div>
 
@@ -107,91 +118,48 @@ export default function House2DPlan({
             Area Depan / Teras &amp; Carport
           </text>
 
-          {/* Bangunan Rumah */}
+          {/* Ruangan Dinamis */}
+          {rooms.map((room) => {
+            const rx = houseX + room.x * scale;
+            const ry = houseY + room.z * scale;
+            const rw = room.w * scale;
+            const rl = room.l * scale;
+            const fontSize = Math.max(7, Math.min(10.5, rw / 5.5));
+            return (
+              <g key={room.id}>
+                <rect
+                  x={rx}
+                  y={ry}
+                  width={rw}
+                  height={rl}
+                  fill={ROOM_FILL[room.type]}
+                  stroke="#073F32"
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={rx + rw / 2}
+                  y={ry + rl / 2 + fontSize / 3}
+                  textAnchor="middle"
+                  fontSize={fontSize}
+                  fontWeight="700"
+                  fill="#073F32"
+                >
+                  {room.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Garis Luar Bangunan */}
           <rect
             x={houseX}
             y={houseY}
             width={housePxW}
             height={housePxH}
-            fill="#FFFFFF"
+            fill="none"
             stroke="#073F32"
             strokeWidth="2.5"
           />
-
-          {/* Pembagian Ruangan Sederhana */}
-          {/* Kiri: Kamar Tidur */}
-          <rect
-            x={houseX}
-            y={houseY}
-            width={housePxW * 0.45}
-            height={housePxH * 0.5}
-            fill="#F7F6F0"
-            stroke="#073F32"
-            strokeWidth="1.2"
-          />
-          <text
-            x={houseX + housePxW * 0.225}
-            y={houseY + housePxH * 0.25}
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill="#073F32"
-          >
-            Kamar 1
-          </text>
-
-          <rect
-            x={houseX}
-            y={houseY + housePxH * 0.5}
-            width={housePxW * 0.45}
-            height={housePxH * 0.5}
-            fill="#F7F6F0"
-            stroke="#073F32"
-            strokeWidth="1.2"
-          />
-          <text
-            x={houseX + housePxW * 0.225}
-            y={houseY + housePxH * 0.75}
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill="#073F32"
-          >
-            {bedrooms >= 2 ? `Kamar ${bedrooms >= 3 ? "2–3" : "2"}` : "R. Kerja"}
-          </text>
-
-          {/* Kanan Atas: Dapur & KM */}
-          <rect
-            x={houseX + housePxW * 0.45}
-            y={houseY}
-            width={housePxW * 0.55}
-            height={housePxH * 0.36}
-            fill="#FFF7F0"
-            stroke="#073F32"
-            strokeWidth="1.2"
-          />
-          <text
-            x={houseX + housePxW * 0.725}
-            y={houseY + housePxH * 0.18}
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill="#073F32"
-          >
-            Dapur &amp; {bathrooms} KM
-          </text>
-
-          {/* Kanan Bawah: Ruang Tamu / Keluarga */}
-          <text
-            x={houseX + housePxW * 0.725}
-            y={houseY + housePxH * 0.68}
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill="#073F32"
-          >
-            R. Tamu &amp; Keluarga
-          </text>
 
           {/* Titik Pondasi Cakar Ayam */}
           {foundationDots.map((dot, idx) => (

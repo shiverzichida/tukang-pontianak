@@ -453,6 +453,8 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
               length={length}
               landWidth={landWidth}
               landLength={landLength}
+              bedrooms={bedrooms}
+              bathrooms={bathrooms}
               floors={floors}
               soilType={soilType}
               pkg={pkg}

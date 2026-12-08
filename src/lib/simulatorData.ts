@@ -369,8 +369,9 @@ export function calculateRAB(input: SimulatorInput): RabResult {
   ];
 
   if (pkg === "struktur" || pkg === "siap_huni") {
+    const interiorPartitions = input.bedrooms * 3.2 + input.bathrooms * 2.2;
     const wallArea = Math.ceil(
-      (perimeter + width * 1.4 + length * 1.2) * 3.0 * floors * 0.85
+      (perimeter + interiorPartitions) * 3.0 * floors * 0.85
     );
     const batakoQty = wallArea * 13;
     items.push({
@@ -476,4 +477,113 @@ export function calculateRAB(input: SimulatorInput): RabResult {
 
 export function formatRupiah(num: number): string {
   return "Rp" + Math.round(num).toLocaleString("id-ID");
+}
+
+export interface RoomRect {
+  id: string;
+  label: string;
+  type: "bedroom" | "bathroom" | "kitchen" | "living";
+  x: number;
+  z: number;
+  w: number;
+  l: number;
+}
+
+export function generateFloorPlanRooms(
+  width: number,
+  length: number,
+  bedrooms: number,
+  bathrooms: number
+): RoomRect[] {
+  const rooms: RoomRect[] = [];
+  const ktCount = Math.max(1, Math.min(6, Math.round(bedrooms)));
+  const kmCount = Math.max(1, Math.min(4, Math.round(bathrooms)));
+
+  const leftW = +(width * 0.44).toFixed(3);
+  const rightX = leftW;
+  const rightW = +(width - leftW).toFixed(3);
+
+  // Left column: up to 3 bedrooms stacked front-to-back
+  const leftCount = Math.min(ktCount, 3);
+  const leftRoomL = +(length / leftCount).toFixed(3);
+  for (let i = 0; i < leftCount; i++) {
+    rooms.push({
+      id: `kt-${i + 1}`,
+      label: `KT ${i + 1}`,
+      type: "bedroom",
+      x: 0,
+      z: +(i * leftRoomL).toFixed(3),
+      w: leftW,
+      l: leftRoomL,
+    });
+  }
+
+  // Right-back zone: Kitchen (40% width) + Bathrooms (60% width split by kmCount)
+  const backL = +(length * 0.34).toFixed(3);
+  const kitchenW = +(rightW * 0.42).toFixed(3);
+  rooms.push({
+    id: "kitchen",
+    label: "Dapur",
+    type: "kitchen",
+    x: rightX,
+    z: 0,
+    w: kitchenW,
+    l: backL,
+  });
+
+  const kmZoneW = +(rightW - kitchenW).toFixed(3);
+  const kmEachW = +(kmZoneW / kmCount).toFixed(3);
+  for (let i = 0; i < kmCount; i++) {
+    rooms.push({
+      id: `km-${i + 1}`,
+      label: kmCount === 1 ? "KM" : `KM ${i + 1}`,
+      type: "bathroom",
+      x: +(rightX + kitchenW + i * kmEachW).toFixed(3),
+      z: 0,
+      w: kmEachW,
+      l: backL,
+    });
+  }
+
+  // Right-front zone: extra bedrooms (if ktCount > 3) + Living Room
+  const frontZ = backL;
+  const frontL = +(length - backL).toFixed(3);
+  const extraKt = ktCount - leftCount;
+
+  if (extraKt <= 0) {
+    rooms.push({
+      id: "living",
+      label: "R. Tamu & Keluarga",
+      type: "living",
+      x: rightX,
+      z: frontZ,
+      w: rightW,
+      l: frontL,
+    });
+  } else {
+    const extraStripL = +(frontL * 0.42).toFixed(3);
+    const extraEachW = +(rightW / extraKt).toFixed(3);
+    for (let i = 0; i < extraKt; i++) {
+      rooms.push({
+        id: `kt-${leftCount + i + 1}`,
+        label: `KT ${leftCount + i + 1}`,
+        type: "bedroom",
+        x: +(rightX + i * extraEachW).toFixed(3),
+        z: frontZ,
+        w: extraEachW,
+        l: extraStripL,
+      });
+    }
+    rooms.push({
+      id: "living",
+      label: "R. Tamu",
+      type: "living",
+      x: rightX,
+      z: +(frontZ + extraStripL).toFixed(3),
+      w: rightW,
+      l: +(frontL - extraStripL).toFixed(3),
+    });
+  }
+
+  return rooms;
 }

@@ -4,13 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RotateCw, RotateCcw, Eye, Layers } from "lucide-react";
-import type { BuildPackage, SoilType } from "@/lib/simulatorData";
+import {
+  generateFloorPlanRooms,
+  type BuildPackage,
+  type RoomRect,
+  type SoilType,
+} from "@/lib/simulatorData";
 
 interface House3DCanvasProps {
   width: number;
   length: number;
   landWidth: number;
   landLength: number;
+  bedrooms: number;
+  bathrooms: number;
   floors: 1 | 2;
   soilType: SoilType;
   pkg: BuildPackage;
@@ -21,6 +28,8 @@ export default function House3DCanvas({
   length,
   landWidth,
   landLength,
+  bedrooms,
+  bathrooms,
   floors,
   soilType,
   pkg,
@@ -339,6 +348,55 @@ export default function House3DCanvas({
       group.add(ringSlab);
     }
 
+    // 4b. Dynamic Interior Rooms (floor color tiles + interior partition walls)
+    const rooms = generateFloorPlanRooms(width, length, bedrooms, bathrooms);
+    const tileColors: Record<RoomRect["type"], string> = {
+      bedroom: "#EFECE2",
+      bathroom: "#BAE6FD",
+      kitchen: "#FED7AA",
+      living: "#F8FAFC",
+    };
+
+    for (const room of rooms) {
+      const cx = -width / 2 + room.x + room.w / 2;
+      const cz = -length / 2 + room.z + room.l / 2;
+
+      const tileGeo = new THREE.BoxGeometry(
+        Math.max(0.2, room.w - 0.1),
+        0.04,
+        Math.max(0.2, room.l - 0.1)
+      );
+      const tileMat = new THREE.MeshStandardMaterial({
+        color: tileColors[room.type],
+        roughness: 0.85,
+      });
+      const tileMesh = new THREE.Mesh(tileGeo, tileMat);
+      tileMesh.position.set(cx, 0.14, cz);
+      group.add(tileMesh);
+
+      if (pkg !== "pondasi" && showWalls) {
+        const partH = Math.min(2.6, 3.0 * floors - 0.2);
+        const partThick = 0.08;
+        // Draw inner edge partitions (avoid duplicating outer walls)
+        if (room.x + room.w < width - 0.05) {
+          const vPart = new THREE.Mesh(
+            new THREE.BoxGeometry(partThick, partH, room.l),
+            wallMat
+          );
+          vPart.position.set(-width / 2 + room.x + room.w, partH / 2 + 0.14, cz);
+          group.add(vPart);
+        }
+        if (room.z + room.l < length - 0.05) {
+          const hPart = new THREE.Mesh(
+            new THREE.BoxGeometry(room.w, partH, partThick),
+            wallMat
+          );
+          hPart.position.set(cx, partH / 2 + 0.14, -length / 2 + room.z + room.l);
+          group.add(hPart);
+        }
+      }
+    }
+
     // 5. Roof (when pkg === "siap_huni" and showRoof)
     if (pkg === "siap_huni" && showRoof) {
       const roofBaseY = 3.0 * floors + 0.22;
@@ -351,7 +409,7 @@ export default function House3DCanvas({
       roof.castShadow = true;
       group.add(roof);
     }
-  }, [width, length, landWidth, landLength, floors, soilType, pkg, xrayGround, showWalls, showRoof]);
+  }, [width, length, landWidth, landLength, bedrooms, bathrooms, floors, soilType, pkg, xrayGround, showWalls, showRoof]);
 
   const handleResetCamera = () => {
     if (cameraRef.current && controlsRef.current) {
