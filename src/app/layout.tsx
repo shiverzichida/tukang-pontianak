@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { BUSINESS_INFO, SITE_URL } from "@/lib/seoData";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -9,9 +10,42 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TukangPontianak | Marketplace Jasa Tukang & Renovasi Rumah Pontianak",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "TukangPontianak | Jasa Tukang, Bangun Rumah, Ruko & Renovasi Pontianak Kalbar",
+    template: "%s",
+  },
   description:
-    "Cari tukang bangunan, renovasi rumah, listrik, plumbing, cat, hingga bangun rumah terpercaya di Pontianak & Kubu Raya. Bandingkan mitra atau minta dicarikan tukang via WhatsApp.",
+    "Jasa tukang bangunan, bangun rumah, bangun ruko, renovasi, listrik, plumbing & pondasi cerucuk gambut terpercaya di Pontianak, Kubu Raya, dan Kalimantan Barat. Dilengkapi Simulator 3D Denah & RAB.",
+  keywords: [
+    "jasa tukang pontianak",
+    "jasa tukang kalbar",
+    "tukang bangunan pontianak",
+    "jasa bangun rumah pontianak",
+    "jasa bangun ruko pontianak",
+    "jasa renovasi rumah pontianak",
+    "kontraktor rumah pontianak",
+    "pondasi cerucuk pontianak",
+    "jasa tukang kubu raya",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: SITE_URL,
+    siteName: "TukangPontianak",
+    title:
+      "TukangPontianak | Jasa Tukang, Bangun Rumah, Ruko & Renovasi Pontianak Kalbar",
+    description:
+      "Cari tukang bangunan, kontraktor bangun rumah & ruko, atau hitung RAB dengan Simulator 3D Denah & Pondasi Gambut di Pontianak & Kalbar.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -19,9 +53,48 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: BUSINESS_INFO.name,
+    url: SITE_URL,
+    telephone: BUSINESS_INFO.phoneIntl,
+    hasMap: BUSINESS_INFO.mapsUrl,
+    priceRange: "Rp150.000 - Rp5.200.000",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: BUSINESS_INFO.streetAddress,
+      addressLocality: BUSINESS_INFO.addressLocality,
+      addressRegion: BUSINESS_INFO.addressRegion,
+      postalCode: BUSINESS_INFO.postalCode,
+      addressCountry: BUSINESS_INFO.addressCountry,
+    },
+    areaServed: [
+      "Pontianak",
+      "Pontianak Kota",
+      "Pontianak Selatan",
+      "Pontianak Tenggara",
+      "Pontianak Timur",
+      "Pontianak Barat",
+      "Pontianak Utara",
+      "Kubu Raya",
+      "Sungai Raya",
+      "Mempawah",
+      "Singkawang",
+      "Kalimantan Barat",
+    ],
+    sameAs: [BUSINESS_INFO.mapsUrl],
+  };
+
   return (
     <html lang="id" className={`${plusJakartaSans.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#F7F6F0] text-[#073F32] font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
         {children}
       </body>
     </html>

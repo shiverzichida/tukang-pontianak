@@ -37,6 +37,7 @@ import {
   type Partner,
   type ServiceCategory,
 } from "@/lib/data";
+import { BUSINESS_INFO, SEO_AREAS, SEO_SERVICES } from "@/lib/seoData";
 
 function CategoryIcon({ name }: { name: ServiceCategory["iconName"] }) {
   const cls = "h-7 w-7 text-[#073F32]";
@@ -794,61 +795,82 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
 
       {/* FOOTER */}
       <footer className="border-t border-[#073F32]/10 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
-          <div className="md:col-span-2">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-12 lg:px-8">
+          <div className="md:col-span-5">
             <span className="text-xl font-extrabold text-[#073F32]">
               Tukang<span className="text-[#FF791C]">Pontianak</span>
             </span>
             <p className="mt-2 max-w-md text-sm text-[#073F32]/70">
-              Marketplace jasa tukang bangunan, perbaikan rumah, dan kontraktor
-              renovasi terpercaya khusus wilayah Pontianak dan sekitarnya.
+              Marketplace jasa tukang bangunan, bangun rumah, bangun ruko, dan
+              kontraktor renovasi terpercaya wilayah Pontianak, Kubu Raya, &amp;
+              Kalimantan Barat.
             </p>
-            <p className="mt-3 text-sm font-bold text-[#073F32]">
-              WhatsApp: 0896-1932-0345
-            </p>
+            <div className="mt-3 space-y-1 text-xs text-[#073F32]/85">
+              <p className="font-bold">WhatsApp: {BUSINESS_INFO.phoneDisplay}</p>
+              <p className="leading-relaxed">
+                <strong>Alamat:</strong> {BUSINESS_INFO.fullAddress}
+              </p>
+              <a
+                href={BUSINESS_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#FF791C] hover:underline"
+              >
+                Lihat Titik Lokasi di Google Maps <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-[#073F32]/15">
+              <iframe
+                title="Google Maps Tukang Bangunan Pontianak"
+                src={BUSINESS_INFO.mapsEmbedUrl}
+                className="h-40 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
 
-          <div>
+          <div className="md:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#073F32]/60">
-              Area Layanan
+              Area Layanan Kalbar
             </h3>
             <ul className="mt-3 space-y-1.5 text-xs font-semibold text-[#073F32]/80">
-              {PONTIANAK_AREAS.map((area) => (
-                <li key={area}>{area}</li>
+              {SEO_AREAS.map((area) => (
+                <li key={area.slug}>
+                  <Link
+                    href={`/area/${area.slug}`}
+                    className="hover:text-[#FF791C]"
+                  >
+                    Jasa Tukang {area.name}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
 
-          <div>
+          <div className="md:col-span-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#073F32]/60">
-              Menu
+              Layanan Populer &amp; Simulator
             </h3>
             <ul className="mt-3 space-y-1.5 text-xs font-semibold text-[#073F32]/80">
               <li>
-                <a href="#beranda" className="hover:text-[#FF791C]">
-                  Beranda
-                </a>
+                <Link
+                  href="/simulator"
+                  className="font-bold text-[#FF791C] hover:underline"
+                >
+                  Simulator Denah 3D &amp; RAB Rumah
+                </Link>
               </li>
-              <li>
-                <a href="#cari-tukang" className="hover:text-[#FF791C]">
-                  Cari Tukang
-                </a>
-              </li>
-              <li>
-                <a href="#layanan" className="hover:text-[#FF791C]">
-                  Jasa Renovasi
-                </a>
-              </li>
-              <li>
-                <a href="#estimasi" className="hover:text-[#FF791C]">
-                  Estimasi Biaya
-                </a>
-              </li>
-              <li>
-                <a href="#daftar-mitra" className="hover:text-[#FF791C]">
-                  Daftar Jadi Mitra
-                </a>
-              </li>
+              {SEO_SERVICES.map((srv) => (
+                <li key={srv.slug}>
+                  <Link
+                    href={`/layanan/${srv.slug}`}
+                    className="hover:text-[#FF791C]"
+                  >
+                    {srv.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
