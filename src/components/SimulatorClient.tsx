@@ -13,6 +13,10 @@ import {
   Layers,
   MapPin,
   Info,
+  Lock,
+  LogOut,
+  Save,
+  X,
 } from "lucide-react";
 import {
   HOUSE_PRESETS,
@@ -27,8 +31,6 @@ import {
 import { getWaLink } from "@/lib/data";
 import House3DCanvas from "@/components/House3DCanvas";
 import House2DPlan from "@/components/House2DPlan";
-
-const STORAGE_KEY = "tukangpontianak_material_prices_v1";
 
 function Stepper({
   label,
@@ -96,43 +98,107 @@ export default function SimulatorClient() {
   const [pkg, setPkg] = useState<BuildPackage>("struktur");
 
   const [prices, setPrices] = useState<MaterialPrices>(DEFAULT_MATERIAL_PRICES);
-  const [savedNotice, setSavedNotice] = useState(false);
+  const [savedNotice, setSavedNotice] = useState("");
+  const [savingPrices, setSavingPrices] = useState(false);
 
-  // Load saved material prices from localStorage safely in useEffect
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [loginUser, setLoginUser] = useState("");
+  const [loginPass, setLoginPass] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
+
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<MaterialPrices>;
-        setPrices((prev) => ({ ...prev, ...parsed }));
-      }
-    } catch {
-      // ignore storage errors
-    }
+    fetch("/api/prices", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) setPrices((prev) => ({ ...prev, ...data }));
+      })
+      .catch(() => {});
+
+    fetch("/api/admin/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { authenticated?: boolean } | null) => {
+        if (data?.authenticated) setIsAdmin(true);
+      })
+      .catch(() => {});
   }, []);
 
   const updatePrice = (key: keyof MaterialPrices, value: number) => {
     const safeVal = Math.max(0, Math.round(value) || 0);
-    setPrices((prev) => {
-      const next = { ...prev, [key]: safeVal };
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 1800);
+    setPrices((prev) => ({ ...prev, [key]: safeVal }));
   };
 
-  const resetPrices = () => {
-    setPrices(DEFAULT_MATERIAL_PRICES);
+  const savePricesToServer = async () => {
+    setSavingPrices(true);
+    setSavedNotice("");
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      const res = await fetch("/api/prices", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(prices),
+      });
+      if (res.ok) {
+        const updated = (await res.json()) as MaterialPrices;
+        setPrices(updated);
+        setSavedNotice("Harga berhasil disimpan untuk semua pengunjung ✓");
+        setTimeout(() => setSavedNotice(""), 3000);
+      } else {
+        setSavedNotice("Gagal menyimpan: sesi admin berakhir.");
+      }
     } catch {
-      // ignore
+      setSavedNotice("Terjadi kesalahan jaringan.");
+    } finally {
+      setSavingPrices(false);
     }
+  };
+
+  const resetPricesOnServer = async () => {
+    setSavingPrices(true);
+    try {
+      const res = await fetch("/api/prices", { method: "DELETE" });
+      if (res.ok) {
+        const reset = (await res.json()) as MaterialPrices;
+        setPrices(reset);
+        setSavedNotice("Harga direset ke standar Pontianak ✓");
+        setTimeout(() => setSavedNotice(""), 3000);
+      }
+    } finally {
+      setSavingPrices(false);
+    }
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError("");
+    setLoginLoading(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: loginUser, password: loginPass }),
+      });
+      if (res.ok) {
+        setIsAdmin(true);
+        setLoginModalOpen(false);
+        setLoginUser("");
+        setLoginPass("");
+        setActiveTab("harga");
+      } else {
+        const err = (await res.json().catch(() => null)) as { error?: string } | null;
+        setLoginError(err?.error || "Username atau password salah.");
+      }
+    } catch {
+      setLoginError("Gagal terhubung ke server.");
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    setIsAdmin(false);
+    setActiveTab("simulasi");
   };
 
   const applyPreset = (id: string) => {
@@ -237,24 +303,45 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                 <Box className="h-4 w-4" />
                 Simulasi 3D &amp; RAB
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("harga")}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
-                  activeTab === "harga"
-                    ? "bg-[#FF791C] text-white shadow-sm"
-                    : "border border-[#073F32]/20 bg-white text-[#073F32] hover:bg-[#F7F6F0]"
-                }`}
-              >
-                <Sliders className="h-4 w-4" />
-                Atur Harga Bahan Pontianak
-              </button>
+              {isAdmin ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("harga")}
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                      activeTab === "harga"
+                        ? "bg-[#FF791C] text-white shadow-sm"
+                        : "border border-[#073F32]/20 bg-white text-[#073F32] hover:bg-[#F7F6F0]"
+                    }`}
+                  >
+                    <Sliders className="h-4 w-4" />
+                    Atur Harga Bahan (Admin)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#073F32]/20 bg-white px-3.5 py-2.5 text-xs font-bold text-[#073F32]/75 hover:bg-[#F7F6F0]"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Keluar Admin
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setLoginModalOpen(true)}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#073F32]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#073F32]/80 hover:border-[#073F32] hover:text-[#073F32]"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  Login Admin
+                </button>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {activeTab === "simulasi" ? (
+      {activeTab === "simulasi" || !isAdmin ? (
         <div className="mx-auto mt-6 grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* LEFT PANEL: 2 Guided Steps */}
           <div className="space-y-5 lg:col-span-5">
@@ -611,16 +698,18 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                     Rincian Kebutuhan Bahan &amp; Upah Tukang
                   </h3>
                   <p className="text-xs text-[#073F32]/65">
-                    Dihitung otomatis sesuai harga dasar material yang Anda atur.
+                    Dihitung otomatis sesuai standar harga material lokal Pontianak.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("harga")}
-                  className="min-h-[44px] rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] hover:bg-[#FF791C] hover:text-white"
-                >
-                  Ubah Harga Satuan →
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("harga")}
+                    className="min-h-[44px] rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] hover:bg-[#FF791C] hover:text-white"
+                  >
+                    Ubah Harga Satuan →
+                  </button>
+                )}
               </div>
 
               <div className="mt-4 overflow-x-auto">
@@ -745,16 +834,26 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {savedNotice && (
                   <span className="rounded-lg bg-[#16A34A]/15 px-3 py-1.5 text-xs font-bold text-[#16A34A]">
-                    Tersimpan ✓
+                    {savedNotice}
                   </span>
                 )}
                 <button
                   type="button"
-                  onClick={resetPrices}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
+                  disabled={savingPrices}
+                  onClick={savePricesToServer}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#e56812] disabled:opacity-60"
+                >
+                  <Save className="h-4 w-4" />
+                  {savingPrices ? "Menyimpan..." : "Simpan Harga ke Server"}
+                </button>
+                <button
+                  type="button"
+                  disabled={savingPrices}
+                  onClick={resetPricesOnServer}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white disabled:opacity-60"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Reset Harga Default
@@ -829,6 +928,74 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                 Kembali ke Simulasi 3D &amp; Lihat Total RAB
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ADMIN LOGIN MODAL */}
+      {loginModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Lock className="h-5 w-5 text-[#FF791C]" />
+                <h3 className="text-lg font-extrabold text-[#073F32]">
+                  Login Admin Harga Bahan
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLoginModalOpen(false)}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#073F32]/60 hover:bg-[#F7F6F0]"
+                aria-label="Tutup modal login"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleLoginSubmit} className="mt-4 space-y-3.5">
+              <div>
+                <label className="block text-xs font-bold text-[#073F32]">
+                  Username Admin
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={loginUser}
+                  onChange={(e) => setLoginUser(e.target.value)}
+                  placeholder="Masukkan username"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-3.5 text-sm font-semibold text-[#073F32] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#073F32]">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={loginPass}
+                  onChange={(e) => setLoginPass(e.target.value)}
+                  placeholder="Masukkan password"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-3.5 text-sm font-semibold text-[#073F32] focus:outline-none"
+                />
+              </div>
+
+              {loginError && (
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-600">
+                  {loginError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loginLoading}
+                className="min-h-[44px] w-full rounded-xl bg-[#073F32] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#052e24] disabled:opacity-60"
+              >
+                {loginLoading ? "Memeriksa..." : "Masuk sebagai Admin"}
+              </button>
+            </form>
           </div>
         </div>
       )}
