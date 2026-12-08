@@ -352,13 +352,13 @@ export default function AdminClient() {
                           </span>
                           <input
                             id={`admin-price-${meta.key}`}
-                            type="number"
-                            min={0}
-                            step={1000}
-                            value={prices[meta.key]}
-                            onChange={(e) =>
-                              updatePrice(meta.key, Number(e.target.value))
-                            }
+                            type="text"
+                            inputMode="numeric"
+                            value={prices[meta.key].toLocaleString("id-ID")}
+                            onChange={(e) => {
+                              const raw = e.target.value.replace(/\D/g, "");
+                              updatePrice(meta.key, raw ? Number(raw) : 0);
+                            }}
                             className="min-h-[44px] w-full bg-transparent px-2 text-sm font-extrabold text-[#073F32] focus:outline-none"
                           />
                         </div>

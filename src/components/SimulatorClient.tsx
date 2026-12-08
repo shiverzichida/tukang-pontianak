@@ -474,7 +474,7 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                 Titik Pondasi
               </p>
               <p className="mt-1 text-lg font-extrabold text-[#073F32]">
-                {rab.foundationPoints} Titik
+                {rab.foundationPoints.toLocaleString("id-ID")} Titik
               </p>
             </div>
             <div className="rounded-2xl border border-[#073F32]/10 bg-white p-3.5">
@@ -482,7 +482,7 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
                 Total Cerucuk
               </p>
               <p className="mt-1 text-lg font-extrabold text-[#FF791C]">
-                {rab.totalCerucuk} Btg
+                {rab.totalCerucuk.toLocaleString("id-ID")} Btg
               </p>
             </div>
             <div className="rounded-2xl border border-[#073F32]/10 bg-white p-3.5">

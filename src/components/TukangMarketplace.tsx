@@ -109,12 +109,12 @@ export default function TukangMarketplace() {
       const days = Math.max(1, Math.min(30, calcAreaSize));
       const min = days * 150000;
       const max = days * 250000;
-      return `Rp${(min / 1000).toLocaleString("id-ID")}rb – Rp${(max / 1000).toLocaleString("id-ID")}rb (estimasi ${days} hari kerja, jasa saja)`;
+      return `Rp${min.toLocaleString("id-ID")} – Rp${max.toLocaleString("id-ID")} (estimasi ${days} hari kerja, jasa saja)`;
     }
     const sqm = Math.max(4, calcAreaSize);
     const min = sqm * 2800000;
     const max = sqm * 4500000;
-    return `Rp${(min / 1000000).toFixed(1)} jt – Rp${(max / 1000000).toFixed(1)} jt (estimasi ${sqm} m² terima bersih)`;
+    return `Rp${min.toLocaleString("id-ID")} – Rp${max.toLocaleString("id-ID")} (estimasi ${sqm} m² terima bersih)`;
   }, [calcScale, calcAreaSize]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
