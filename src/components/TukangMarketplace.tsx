@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import {
   Search,
   MapPin,
@@ -318,6 +319,32 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
               <span>Hubungi langsung</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* BANNER UNGGULAN: SIMULATOR 3D DENAH & RAB */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#073F32]/15 bg-gradient-to-r from-[#073F32] to-[#0D5645] p-6 text-white shadow-md sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <span className="inline-block rounded-full bg-[#FF791C] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+              Fitur Unggulan Pontianak
+            </span>
+            <h2 className="mt-2.5 text-xl font-extrabold sm:text-2xl">
+              Simulasikan Denah 3D Rumah &amp; Pondasi Gambut (Cerucuk)
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-white/80">
+              Lihat bentuk rumah dan pondasi cakar ayam dalam tampilan 3D, atur
+              sendiri harga dasar batu, pasir, besi, semen &amp; kayu cerucuk,
+              lalu dapatkan rincian RAB otomatis.
+            </p>
+          </div>
+          <Link
+            href="/simulator"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#FF791C] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#e56812]"
+          >
+            Coba Simulator 3D
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 

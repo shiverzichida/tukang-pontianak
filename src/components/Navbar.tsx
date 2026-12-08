@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Home, Wrench, Menu, X, User } from "lucide-react";
 import { getWaLink } from "@/lib/data";
 
@@ -8,12 +9,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Cari Tukang", href: "#cari-tukang" },
-    { label: "Jasa Renovasi", href: "#layanan" },
-    { label: "Estimasi Biaya", href: "#estimasi" },
-    { label: "Inspirasi", href: "#inspirasi" },
-    { label: "Untuk Mitra", href: "#daftar-mitra" },
+    { label: "Beranda", href: "/#beranda" },
+    { label: "Cari Tukang", href: "/#cari-tukang" },
+    { label: "Jasa Renovasi", href: "/#layanan" },
+    { label: "Simulator 3D", href: "/simulator" },
+    { label: "Estimasi Biaya", href: "/#estimasi" },
+    { label: "Untuk Mitra", href: "/#daftar-mitra" },
   ];
 
   const mitraWaLink = getWaLink(
@@ -24,7 +25,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-[#073F32]/10 bg-[#FFFFFF]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Logo */}
-        <a href="#beranda" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#073F32] text-white shadow-sm">
             <Home className="h-5 w-5" />
             <Wrench className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-[#FF791C] p-0.5 text-white" />
@@ -32,7 +33,7 @@ export default function Navbar() {
           <span className="text-xl font-extrabold tracking-tight text-[#073F32]">
             Tukang<span className="text-[#FF791C]">Pontianak</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 lg:flex">

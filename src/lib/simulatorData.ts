@@ -1,0 +1,481 @@
+export type SoilType = "gambut" | "keras";
+export type BuildPackage = "pondasi" | "struktur" | "siap_huni";
+
+export interface HousePreset {
+  id: string;
+  label: string;
+  desc: string;
+  width: number;
+  length: number;
+  bedrooms: number;
+  bathrooms: number;
+}
+
+export const HOUSE_PRESETS: HousePreset[] = [
+  {
+    id: "tipe36",
+    label: "Tipe 36",
+    desc: "6m × 6m • 2 Kamar Tidur, 1 KM",
+    width: 6,
+    length: 6,
+    bedrooms: 2,
+    bathrooms: 1,
+  },
+  {
+    id: "tipe45",
+    label: "Tipe 45",
+    desc: "6m × 7.5m • 2 Kamar Tidur, 1 KM",
+    width: 6,
+    length: 7.5,
+    bedrooms: 2,
+    bathrooms: 1,
+  },
+  {
+    id: "tipe50",
+    label: "Tipe 50",
+    desc: "7m × 7.2m • 2 Kamar Tidur, 1 KM",
+    width: 7,
+    length: 7.2,
+    bedrooms: 2,
+    bathrooms: 1,
+  },
+  {
+    id: "tipe60",
+    label: "Tipe 60",
+    desc: "7.5m × 8m • 3 Kamar Tidur, 2 KM",
+    width: 7.5,
+    length: 8,
+    bedrooms: 3,
+    bathrooms: 2,
+  },
+  {
+    id: "tipe70",
+    label: "Tipe 70",
+    desc: "8m × 8.8m • 3 Kamar Tidur, 2 KM",
+    width: 8,
+    length: 8.8,
+    bedrooms: 3,
+    bathrooms: 2,
+  },
+];
+
+export interface MaterialPrices {
+  cerucuk: number;
+  batuSplit: number;
+  pasir: number;
+  semen: number;
+  besiUtama: number;
+  besiBegel: number;
+  kawatPaku: number;
+  papanMal: number;
+  tanahTimbun: number;
+  batakoHebel: number;
+  atapBajaRingan: number;
+  upahPerM2Pondasi: number;
+  upahPerM2Struktur: number;
+  upahPerM2SiapHuni: number;
+}
+
+export const DEFAULT_MATERIAL_PRICES: MaterialPrices = {
+  cerucuk: 28000,
+  batuSplit: 480000,
+  pasir: 280000,
+  semen: 72000,
+  besiUtama: 105000,
+  besiBegel: 52000,
+  kawatPaku: 26000,
+  papanMal: 32000,
+  tanahTimbun: 350000,
+  batakoHebel: 4200,
+  atapBajaRingan: 285000,
+  upahPerM2Pondasi: 850000,
+  upahPerM2Struktur: 1450000,
+  upahPerM2SiapHuni: 2600000,
+};
+
+export interface MaterialPriceMeta {
+  key: keyof MaterialPrices;
+  label: string;
+  unit: string;
+  group: "pondasi" | "beton" | "dinding_atap" | "upah";
+  hint: string;
+}
+
+export const MATERIAL_PRICE_META: MaterialPriceMeta[] = [
+  {
+    key: "cerucuk",
+    label: "Kayu Cerucuk (Galam/Belian 4m)",
+    unit: "/ batang",
+    group: "pondasi",
+    hint: "Tiang pancang penguat tanah gambut/rawa Pontianak",
+  },
+  {
+    key: "tanahTimbun",
+    label: "Tanah Timbun / Pasir Urug",
+    unit: "/ rit",
+    group: "pondasi",
+    hint: "Untuk meninggikan lantai rumah dari genangan",
+  },
+  {
+    key: "batuSplit",
+    label: "Batu Split / Koral Cor",
+    unit: "/ m³",
+    group: "beton",
+    hint: "Campuran beton tapak cakar ayam, sloof & kolom",
+  },
+  {
+    key: "pasir",
+    label: "Pasir Cor & Pasang",
+    unit: "/ m³",
+    group: "beton",
+    hint: "Pasir bersih untuk cor beton dan plesteran",
+  },
+  {
+    key: "semen",
+    label: "Semen (50 kg)",
+    unit: "/ sak",
+    group: "beton",
+    hint: "Semen Portland 50kg standar struktur",
+  },
+  {
+    key: "besiUtama",
+    label: "Besi Beton Utama (Ø10/12)",
+    unit: "/ batang",
+    group: "beton",
+    hint: "Tulangan utama tapak, sloof, kolom & ring balk",
+  },
+  {
+    key: "besiBegel",
+    label: "Besi Begel / Cincin (Ø6/8)",
+    unit: "/ batang",
+    group: "beton",
+    hint: "Pengikat kerangka besi beton",
+  },
+  {
+    key: "kawatPaku",
+    label: "Kawat Bendrat & Paku",
+    unit: "/ kg",
+    group: "beton",
+    hint: "Kawat pengikat besi & paku bekisting",
+  },
+  {
+    key: "papanMal",
+    label: "Papan Mal / Bekisting",
+    unit: "/ lembar",
+    group: "beton",
+    hint: "Cetakan cor sloof, kolom & tapak",
+  },
+  {
+    key: "batakoHebel",
+    label: "Batako / Bata Ringan (Hebel)",
+    unit: "/ buah",
+    group: "dinding_atap",
+    hint: "Dinding ringan cocok untuk tanah gambut",
+  },
+  {
+    key: "atapBajaRingan",
+    label: "Rangka Baja Ringan + Atap",
+    unit: "/ m²",
+    group: "dinding_atap",
+    hint: "Rangka kanal C, reng & penutup atap spandek/metal",
+  },
+  {
+    key: "upahPerM2Pondasi",
+    label: "Upah Tukang (Paket Pondasi)",
+    unit: "/ m²",
+    group: "upah",
+    hint: "Borongan tenaga galian, pancang cerucuk & cor pondasi",
+  },
+  {
+    key: "upahPerM2Struktur",
+    label: "Upah Tukang (Struktur + Dinding)",
+    unit: "/ m²",
+    group: "upah",
+    hint: "Borongan tenaga pondasi, kolom, dinding & plester",
+  },
+  {
+    key: "upahPerM2SiapHuni",
+    label: "Upah + Finishing (Siap Huni)",
+    unit: "/ m²",
+    group: "upah",
+    hint: "Tenaga + material finishing standar (keramik, plafon, cat, kusen)",
+  },
+];
+
+export interface SimulatorInput {
+  width: number;
+  length: number;
+  landWidth: number;
+  landLength: number;
+  bedrooms: number;
+  bathrooms: number;
+  floors: 1 | 2;
+  soilType: SoilType;
+  pkg: BuildPackage;
+  prices: MaterialPrices;
+}
+
+export interface RabLineItem {
+  name: string;
+  qty: number;
+  unit: string;
+  unitPrice: number;
+  subtotal: number;
+}
+
+export interface RabResult {
+  buildingArea: number;
+  landArea: number;
+  remainingLand: number;
+  kdbPercent: number;
+  foundationPoints: number;
+  cerucukPerPoint: number;
+  totalCerucuk: number;
+  concreteVolumeM3: number;
+  items: RabLineItem[];
+  materialSubtotal: number;
+  laborCost: number;
+  totalCost: number;
+  estimatedWeeks: string;
+  termins: { label: string; percent: number; amount: number; desc: string }[];
+}
+
+export function calculateRAB(input: SimulatorInput): RabResult {
+  const {
+    width,
+    length,
+    landWidth,
+    landLength,
+    floors,
+    soilType,
+    pkg,
+    prices,
+  } = input;
+
+  const footprint = +(width * length).toFixed(1);
+  const buildingArea = +(footprint * floors).toFixed(1);
+  const landArea = +(landWidth * landLength).toFixed(1);
+  const remainingLand = +Math.max(0, landArea - footprint).toFixed(1);
+  const kdbPercent =
+    landArea > 0 ? Math.min(100, +((footprint / landArea) * 100).toFixed(1)) : 0;
+
+  const colsX = Math.max(3, Math.ceil(width / 3) + 1);
+  const colsZ = Math.max(3, Math.ceil(length / 3) + 1);
+  const foundationPoints = colsX * colsZ;
+
+  const cerucukPerPoint =
+    soilType === "gambut"
+      ? floors === 2
+        ? 9
+        : 6
+      : floors === 2
+        ? 4
+        : 2;
+  const totalCerucuk = foundationPoints * cerucukPerPoint;
+
+  const perimeter = 2 * (width + length);
+  const totalSloofLength = perimeter + width + length;
+
+  const tapakSize = soilType === "gambut" ? (floors === 2 ? 1.1 : 0.85) : 0.7;
+  const tapakThickness = floors === 2 ? 0.25 : 0.2;
+  const volTapak = foundationPoints * tapakSize * tapakSize * tapakThickness;
+  const volSloof = totalSloofLength * 0.15 * (floors === 2 ? 0.25 : 0.2);
+  const volKolomRing =
+    pkg === "pondasi"
+      ? 0
+      : foundationPoints * 3.2 * floors * 0.15 * 0.15 +
+        totalSloofLength * floors * 0.12 * 0.15;
+
+  const concreteVolumeM3 = +(volTapak + volSloof + volKolomRing).toFixed(2);
+
+  const extraWallMortarSemen = pkg === "pondasi" ? 0 : Math.ceil(buildingArea * 0.9);
+  const extraWallPasir = pkg === "pondasi" ? 0 : +(buildingArea * 0.12).toFixed(1);
+
+  const semenQty = Math.ceil(concreteVolumeM3 * 7.5) + extraWallMortarSemen;
+  const pasirQty = Math.ceil(concreteVolumeM3 * 0.55 + extraWallPasir);
+  const splitQty = Math.ceil(concreteVolumeM3 * 0.8);
+
+  const besiUtamaQty = Math.ceil(
+    foundationPoints * 1.4 +
+      totalSloofLength * 0.45 +
+      (pkg === "pondasi" ? 0 : buildingArea * 0.55)
+  );
+  const besiBegelQty = Math.ceil(besiUtamaQty * 0.65);
+  const kawatPakuQty = Math.ceil((besiUtamaQty + besiBegelQty) * 0.25);
+  const papanMalQty = Math.ceil(
+    totalSloofLength * 0.8 + (pkg === "pondasi" ? 0 : foundationPoints * 1.5 * floors)
+  );
+  const tanahTimbunQty =
+    soilType === "gambut"
+      ? Math.max(3, Math.ceil(footprint * 0.12))
+      : Math.max(1, Math.ceil(footprint * 0.05));
+
+  const items: RabLineItem[] = [
+    {
+      name: "Kayu Cerucuk (Pancang Gambut)",
+      qty: totalCerucuk,
+      unit: "batang",
+      unitPrice: prices.cerucuk,
+      subtotal: totalCerucuk * prices.cerucuk,
+    },
+    {
+      name: "Tanah Timbun / Pasir Urug",
+      qty: tanahTimbunQty,
+      unit: "rit",
+      unitPrice: prices.tanahTimbun,
+      subtotal: tanahTimbunQty * prices.tanahTimbun,
+    },
+    {
+      name: "Batu Split / Koral Cor",
+      qty: splitQty,
+      unit: "m³",
+      unitPrice: prices.batuSplit,
+      subtotal: splitQty * prices.batuSplit,
+    },
+    {
+      name: "Pasir Cor & Pasang",
+      qty: pasirQty,
+      unit: "m³",
+      unitPrice: prices.pasir,
+      subtotal: pasirQty * prices.pasir,
+    },
+    {
+      name: "Semen (50 kg)",
+      qty: semenQty,
+      unit: "sak",
+      unitPrice: prices.semen,
+      subtotal: semenQty * prices.semen,
+    },
+    {
+      name: "Besi Beton Utama (Ø10/12)",
+      qty: besiUtamaQty,
+      unit: "batang",
+      unitPrice: prices.besiUtama,
+      subtotal: besiUtamaQty * prices.besiUtama,
+    },
+    {
+      name: "Besi Begel / Cincin (Ø6/8)",
+      qty: besiBegelQty,
+      unit: "batang",
+      unitPrice: prices.besiBegel,
+      subtotal: besiBegelQty * prices.besiBegel,
+    },
+    {
+      name: "Kawat Bendrat & Paku",
+      qty: kawatPakuQty,
+      unit: "kg",
+      unitPrice: prices.kawatPaku,
+      subtotal: kawatPakuQty * prices.kawatPaku,
+    },
+    {
+      name: "Papan Mal / Bekisting",
+      qty: papanMalQty,
+      unit: "lembar",
+      unitPrice: prices.papanMal,
+      subtotal: papanMalQty * prices.papanMal,
+    },
+  ];
+
+  if (pkg === "struktur" || pkg === "siap_huni") {
+    const wallArea = Math.ceil(
+      (perimeter + width * 1.4 + length * 1.2) * 3.0 * floors * 0.85
+    );
+    const batakoQty = wallArea * 13;
+    items.push({
+      name: "Batako / Bata Ringan (Dinding)",
+      qty: batakoQty,
+      unit: "buah",
+      unitPrice: prices.batakoHebel,
+      subtotal: batakoQty * prices.batakoHebel,
+    });
+  }
+
+  if (pkg === "siap_huni") {
+    const roofArea = Math.ceil(footprint * 1.35);
+    items.push({
+      name: "Rangka Baja Ringan & Atap",
+      qty: roofArea,
+      unit: "m²",
+      unitPrice: prices.atapBajaRingan,
+      subtotal: roofArea * prices.atapBajaRingan,
+    });
+  }
+
+  const materialSubtotal = items.reduce((acc, item) => acc + item.subtotal, 0);
+
+  const laborRate =
+    pkg === "pondasi"
+      ? prices.upahPerM2Pondasi
+      : pkg === "struktur"
+        ? prices.upahPerM2Struktur
+        : prices.upahPerM2SiapHuni;
+
+  const laborCost = Math.round(buildingArea * laborRate);
+  const totalCost = materialSubtotal + laborCost;
+
+  const estimatedWeeks =
+    pkg === "pondasi"
+      ? floors === 2
+        ? "4 – 5 Minggu"
+        : "3 – 4 Minggu"
+      : pkg === "struktur"
+        ? floors === 2
+          ? "10 – 14 Minggu"
+          : "7 – 9 Minggu"
+        : floors === 2
+          ? "18 – 24 Minggu"
+          : "12 – 16 Minggu";
+
+  const t1 = Math.round(totalCost * 0.25);
+  const t2 = Math.round(totalCost * 0.3);
+  const t3 = Math.round(totalCost * 0.25);
+  const t4 = totalCost - t1 - t2 - t3;
+
+  const termins = [
+    {
+      label: "Termin 1 (DP 25%)",
+      percent: 25,
+      amount: t1,
+      desc: "Persiapan lahan, pengadaan cerucuk & material awal",
+    },
+    {
+      label: "Termin 2 (30%)",
+      percent: 30,
+      amount: t2,
+      desc: "Pancang cerucuk, cor tapak cakar ayam & sloof selesai",
+    },
+    {
+      label: "Termin 3 (25%)",
+      percent: 25,
+      amount: t3,
+      desc: "Struktur utama / dinding & rangka atap terpasang",
+    },
+    {
+      label: "Termin 4 (20%)",
+      percent: 20,
+      amount: t4,
+      desc: "Finishing, inspeksi bersama & serah terima kunci",
+    },
+  ];
+
+  return {
+    buildingArea,
+    landArea,
+    remainingLand,
+    kdbPercent,
+    foundationPoints,
+    cerucukPerPoint,
+    totalCerucuk,
+    concreteVolumeM3,
+    items,
+    materialSubtotal,
+    laborCost,
+    totalCost,
+    estimatedWeeks,
+    termins,
+  };
+}
+
+export function formatRupiah(num: number): string {
+  return "Rp" + Math.round(num).toLocaleString("id-ID");
+}
