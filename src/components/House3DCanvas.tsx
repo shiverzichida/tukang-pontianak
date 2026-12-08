@@ -7,6 +7,7 @@ import { RotateCw, RotateCcw, Eye, Layers } from "lucide-react";
 import {
   generateFloorPlanRooms,
   type BuildPackage,
+  type HouseStyle,
   type RoomRect,
   type SoilType,
 } from "@/lib/simulatorData";
@@ -20,6 +21,7 @@ interface House3DCanvasProps {
   bathrooms: number;
   floors: 1 | 2;
   soilType: SoilType;
+  houseStyle: HouseStyle;
   pkg: BuildPackage;
 }
 
@@ -32,6 +34,7 @@ export default function House3DCanvas({
   bathrooms,
   floors,
   soilType,
+  houseStyle,
   pkg,
 }: House3DCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -174,17 +177,32 @@ export default function House3DCanvas({
       roughness: 0.7,
     });
     const wallMat = new THREE.MeshStandardMaterial({
-      color: "#FAF8F2",
+      color:
+        houseStyle === "minimalis"
+          ? "#F8FAFC"
+          : houseStyle === "tropis_japanese"
+            ? "#FAF6EE"
+            : "#FFFDF7",
       roughness: 0.8,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
     });
     const trimMat = new THREE.MeshStandardMaterial({
-      color: "#073F32",
-      roughness: 0.6,
+      color:
+        houseStyle === "minimalis"
+          ? "#1E293B"
+          : houseStyle === "tropis_japanese"
+            ? "#8B5A2B"
+            : "#C8A253",
+      roughness: 0.55,
     });
     const roofMat = new THREE.MeshStandardMaterial({
-      color: "#FF791C",
+      color:
+        houseStyle === "minimalis"
+          ? "#334155"
+          : houseStyle === "tropis_japanese"
+            ? "#7C3F23"
+            : "#27313F",
       roughness: 0.55,
     });
 
@@ -397,19 +415,76 @@ export default function House3DCanvas({
       }
     }
 
+    // 4c. Architectural Style Facade Details (when pkg !== "pondasi" and showWalls)
+    if (pkg !== "pondasi" && showWalls) {
+      const wallH = 3.0 * floors;
+      if (houseStyle === "minimalis") {
+        // Sleek flat front canopy slab
+        const canopy = new THREE.Mesh(
+          new THREE.BoxGeometry(width * 0.55, 0.14, 1.1),
+          trimMat
+        );
+        canopy.position.set(0, 2.7, length / 2 + 0.55);
+        group.add(canopy);
+      } else if (houseStyle === "tropis_japanese") {
+        // Warm wooden vertical louvers (kisi-kisi kayu) on front facade
+        const slatGeo = new THREE.BoxGeometry(0.08, wallH * 0.85, 0.12);
+        const slatCount = Math.max(4, Math.floor(width / 0.6));
+        for (let i = 0; i < slatCount; i++) {
+          const sx = -width * 0.42 + (i * (width * 0.25)) / Math.max(1, slatCount - 1);
+          const slat = new THREE.Mesh(slatGeo, trimMat);
+          slat.position.set(sx, (wallH * 0.85) / 2 + 0.25, length / 2 + 0.12);
+          group.add(slat);
+        }
+      } else if (houseStyle === "klasik_mewah") {
+        // Classical front pillars + cornice molding
+        const pillarGeo = new THREE.CylinderGeometry(0.14, 0.16, wallH, 12);
+        const pillarXs = [-width * 0.42, -width * 0.18, width * 0.18, width * 0.42];
+        for (const px of pillarXs) {
+          const pillar = new THREE.Mesh(pillarGeo, wallMat);
+          pillar.position.set(px, wallH / 2 + 0.12, length / 2 + 0.45);
+          group.add(pillar);
+        }
+        const cornice = new THREE.Mesh(
+          new THREE.BoxGeometry(width + 0.4, 0.22, 1.0),
+          trimMat
+        );
+        cornice.position.set(0, wallH + 0.15, length / 2 + 0.25);
+        group.add(cornice);
+      }
+    }
+
     // 5. Roof (when pkg === "siap_huni" and showRoof)
     if (pkg === "siap_huni" && showRoof) {
       const roofBaseY = 3.0 * floors + 0.22;
-      const roofRadius = Math.max(width, length) * 0.72;
-      const roofGeo = new THREE.ConeGeometry(roofRadius, 2.2, 4);
-      const roof = new THREE.Mesh(roofGeo, roofMat);
-      roof.rotation.y = Math.PI / 4;
-      roof.scale.set(width / Math.max(width, length), 1, length / Math.max(width, length));
-      roof.position.set(0, roofBaseY + 1.1, 0);
-      roof.castShadow = true;
-      group.add(roof);
+      if (houseStyle === "minimalis") {
+        // Modern monopitch / flat roof overhang with dark fascia
+        const flatRoof = new THREE.Mesh(
+          new THREE.BoxGeometry(width + 0.9, 0.35, length + 0.9),
+          roofMat
+        );
+        flatRoof.position.set(0, roofBaseY + 0.25, 0);
+        flatRoof.rotation.x = 0.06;
+        flatRoof.castShadow = true;
+        group.add(flatRoof);
+      } else {
+        const overhang = houseStyle === "tropis_japanese" ? 0.86 : 0.74;
+        const height = houseStyle === "klasik_mewah" ? 2.6 : 2.1;
+        const roofRadius = Math.max(width, length) * overhang;
+        const roofGeo = new THREE.ConeGeometry(roofRadius, height, 4);
+        const roof = new THREE.Mesh(roofGeo, roofMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.scale.set(
+          width / Math.max(width, length),
+          1,
+          length / Math.max(width, length)
+        );
+        roof.position.set(0, roofBaseY + height / 2, 0);
+        roof.castShadow = true;
+        group.add(roof);
+      }
     }
-  }, [width, length, landWidth, landLength, bedrooms, bathrooms, floors, soilType, pkg, xrayGround, showWalls, showRoof]);
+  }, [width, length, landWidth, landLength, bedrooms, bathrooms, floors, soilType, houseStyle, pkg, xrayGround, showWalls, showRoof]);
 
   const handleResetCamera = () => {
     if (cameraRef.current && controlsRef.current) {

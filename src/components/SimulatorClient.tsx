@@ -11,10 +11,12 @@ import {
 } from "lucide-react";
 import {
   HOUSE_PRESETS,
+  HOUSE_STYLES,
   DEFAULT_MATERIAL_PRICES,
   calculateRAB,
   formatRupiah,
   type BuildPackage,
+  type HouseStyle,
   type MaterialPrices,
   type SoilType,
 } from "@/lib/simulatorData";
@@ -84,6 +86,7 @@ export default function SimulatorClient() {
   const [bathrooms, setBathrooms] = useState(1);
   const [floors, setFloors] = useState<1 | 2>(1);
   const [soilType, setSoilType] = useState<SoilType>("gambut");
+  const [houseStyle, setHouseStyle] = useState<HouseStyle>("minimalis");
   const [pkg, setPkg] = useState<BuildPackage>("struktur");
 
   const [prices, setPrices] = useState<MaterialPrices>(DEFAULT_MATERIAL_PRICES);
@@ -118,11 +121,16 @@ export default function SimulatorClient() {
         bathrooms,
         floors,
         soilType,
+        houseStyle,
         pkg,
         prices,
       }),
-    [width, length, landWidth, landLength, bedrooms, bathrooms, floors, soilType, pkg, prices]
+    [width, length, landWidth, landLength, bedrooms, bathrooms, floors, soilType, houseStyle, pkg, prices]
   );
+
+  const styleLabel =
+    HOUSE_STYLES.find((s) => s.id === houseStyle)?.label ||
+    "Rumah Minimalis Modern";
 
   const pkgLabel =
     pkg === "pondasi"
@@ -133,7 +141,8 @@ export default function SimulatorClient() {
 
   const waHref = getWaLink(
     `Halo TukangPontianak, saya sudah mencoba Simulator 3D Denah & RAB di website:
-- Ukuran Rumah: ${width}m × ${length}m (${floors} Lantai, Luas Bangunan ${rab.buildingArea} m²)
+- Ukuran Rumah: ${width}m × ${length}m (${floors} Lantai, ${bedrooms} KT, ${bathrooms} KM, Luas Bangunan ${rab.buildingArea} m²)
+- Gaya Desain: ${styleLabel}
 - Ukuran Tanah: ${landWidth}m × ${landLength}m (${rab.landArea} m²)
 - Kondisi Tanah: ${soilType === "gambut" ? "Tanah Gambut / Rawa Pontianak" : "Tanah Keras"}
 - Pilihan Paket: ${pkgLabel}
@@ -359,6 +368,42 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
 
             <div className="mt-4">
               <p className="text-xs font-bold text-[#073F32]/75">
+                Pilih Gaya Arsitektur Rumah:
+              </p>
+              <div className="mt-2 space-y-2">
+                {HOUSE_STYLES.map((style) => (
+                  <button
+                    key={style.id}
+                    type="button"
+                    onClick={() => setHouseStyle(style.id)}
+                    className={`flex min-h-[44px] w-full items-start gap-3 rounded-2xl border p-3 text-left transition ${
+                      houseStyle === style.id
+                        ? "border-[#FF791C] bg-[#FFF7F0]"
+                        : "border-[#073F32]/15 bg-white hover:border-[#FF791C]/50"
+                    }`}
+                  >
+                    <CheckCircle2
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                        houseStyle === style.id
+                          ? "text-[#FF791C]"
+                          : "text-[#073F32]/25"
+                      }`}
+                    />
+                    <div>
+                      <p className="text-xs font-extrabold text-[#073F32]">
+                        {style.label}
+                      </p>
+                      <p className="text-[11px] text-[#073F32]/70">
+                        {style.shortDesc}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <p className="text-xs font-bold text-[#073F32]/75">
                 Pilih Tahap Pekerjaan:
               </p>
               <div className="mt-2 space-y-2">
@@ -457,6 +502,7 @@ Mohon bantuannya untuk jadwal survey lokasi & penawaran resminya.`
               bathrooms={bathrooms}
               floors={floors}
               soilType={soilType}
+              houseStyle={houseStyle}
               pkg={pkg}
             />
           ) : (

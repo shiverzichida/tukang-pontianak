@@ -1,5 +1,34 @@
 export type SoilType = "gambut" | "keras";
 export type BuildPackage = "pondasi" | "struktur" | "siap_huni";
+export type HouseStyle = "minimalis" | "tropis_japanese" | "klasik_mewah";
+
+export interface HouseStyleOption {
+  id: HouseStyle;
+  label: string;
+  shortDesc: string;
+  finishingRatePerM2: number;
+}
+
+export const HOUSE_STYLES: HouseStyleOption[] = [
+  {
+    id: "minimalis",
+    label: "Rumah Minimalis Modern",
+    shortDesc: "Garis tegas, fasad bersih, atap datar/miring modern",
+    finishingRatePerM2: 950000,
+  },
+  {
+    id: "tropis_japanese",
+    label: "Rumah Tropis & Tropical Japanese",
+    shortDesc: "Kisi-kisi kayu hangat, teritisan lebar, sejuk untuk iklim Pontianak",
+    finishingRatePerM2: 1150000,
+  },
+  {
+    id: "klasik_mewah",
+    label: "Rumah Klasik & Mewah",
+    shortDesc: "Pilar megah, lis profil klasik, fasad elegan & berkelas",
+    finishingRatePerM2: 1450000,
+  },
+];
 
 export interface HousePreset {
   id: string;
@@ -202,6 +231,7 @@ export interface SimulatorInput {
   bathrooms: number;
   floors: 1 | 2;
   soilType: SoilType;
+  houseStyle?: HouseStyle;
   pkg: BuildPackage;
   prices: MaterialPrices;
 }
@@ -385,6 +415,9 @@ export function calculateRAB(input: SimulatorInput): RabResult {
 
   if (pkg === "siap_huni") {
     const roofArea = Math.ceil(footprint * 1.35);
+    const styleOpt =
+      HOUSE_STYLES.find((s) => s.id === (input.houseStyle || "minimalis")) ||
+      HOUSE_STYLES[0];
     items.push({
       name: "Rangka Baja Ringan & Atap",
       qty: roofArea,
@@ -393,11 +426,11 @@ export function calculateRAB(input: SimulatorInput): RabResult {
       subtotal: roofArea * prices.atapBajaRingan,
     });
     items.push({
-      name: "Paket Finishing Standar (Keramik, Plafon, Cat & Kusen)",
+      name: `Paket Finishing ${styleOpt.label}`,
       qty: Math.ceil(buildingArea),
       unit: "m²",
-      unitPrice: 950000,
-      subtotal: Math.ceil(buildingArea) * 950000,
+      unitPrice: styleOpt.finishingRatePerM2,
+      subtotal: Math.ceil(buildingArea) * styleOpt.finishingRatePerM2,
     });
   }
 
