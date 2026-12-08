@@ -165,7 +165,7 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
               onSubmit={handleSearchSubmit}
               className="mt-7 flex flex-col gap-2 rounded-2xl border border-[#073F32]/15 bg-white p-2 shadow-lg shadow-[#073F32]/5 sm:flex-row sm:items-center"
             >
-              <div className="flex flex-1 items-center gap-2.5 px-3 py-2">
+              <div className="flex flex-1 items-center gap-2.5 border-b border-[#073F32]/10 px-3 py-2.5 sm:border-b-0 sm:py-2">
                 <Wrench className="h-5 w-5 shrink-0 text-[#073F32]/50" />
                 <div className="w-full">
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-[#073F32]/50">
@@ -322,7 +322,7 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
       </section>
 
       {/* KATEGORI LAYANAN */}
-      <section id="layanan" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section id="layanan" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-2xl font-extrabold text-[#073F32] sm:text-3xl">
@@ -419,7 +419,7 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
                   setSelectedArea("Semua Area Pontianak");
                   setSearchQuery("");
                 }}
-                className="rounded-xl bg-[#073F32]/10 px-3 py-2 text-xs font-bold text-[#073F32] hover:bg-[#073F32]/20"
+                className="min-h-[44px] rounded-xl bg-[#073F32]/10 px-4 py-2.5 text-xs font-bold text-[#073F32] hover:bg-[#073F32]/20"
               >
                 Reset Filter
               </button>
@@ -506,7 +506,7 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
                   <button
                     type="button"
                     onClick={() => setActivePartner(partner)}
-                    className="rounded-xl border border-[#073F32]/20 bg-white px-4 py-2 text-xs font-bold text-[#073F32] transition hover:border-[#073F32] hover:bg-[#073F32] hover:text-white"
+                    className="min-h-[44px] rounded-xl border border-[#073F32]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#073F32] transition hover:border-[#073F32] hover:bg-[#073F32] hover:text-white"
                   >
                     Lihat Profil
                   </button>
@@ -867,7 +867,8 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
               <button
                 type="button"
                 onClick={() => setActivePartner(null)}
-                className="rounded-lg p-1.5 text-[#073F32]/60 hover:bg-[#F7F6F0]"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-2 text-[#073F32]/60 hover:bg-[#F7F6F0]"
+                aria-label="Tutup profil mitra"
               >
                 <X className="h-5 w-5" />
               </button>
