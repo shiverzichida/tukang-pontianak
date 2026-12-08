@@ -71,9 +71,8 @@ export interface MaterialPrices {
   tanahTimbun: number;
   batakoHebel: number;
   atapBajaRingan: number;
-  upahPerM2Pondasi: number;
-  upahPerM2Struktur: number;
-  upahPerM2SiapHuni: number;
+  upahPerM2Lantai1: number;
+  upahPerM2Lantai2: number;
 }
 
 export const DEFAULT_MATERIAL_PRICES: MaterialPrices = {
@@ -88,9 +87,8 @@ export const DEFAULT_MATERIAL_PRICES: MaterialPrices = {
   tanahTimbun: 350000,
   batakoHebel: 4200,
   atapBajaRingan: 285000,
-  upahPerM2Pondasi: 850000,
-  upahPerM2Struktur: 1450000,
-  upahPerM2SiapHuni: 2600000,
+  upahPerM2Lantai1: 900000,
+  upahPerM2Lantai2: 1200000,
 };
 
 export interface MaterialPriceMeta {
@@ -180,25 +178,18 @@ export const MATERIAL_PRICE_META: MaterialPriceMeta[] = [
     hint: "Rangka kanal C, reng & penutup atap spandek/metal",
   },
   {
-    key: "upahPerM2Pondasi",
-    label: "Upah Tukang (Paket Pondasi)",
+    key: "upahPerM2Lantai1",
+    label: "Upah Jasa Tukang (Bangunan 1 Lantai)",
     unit: "/ m²",
     group: "upah",
-    hint: "Borongan tenaga galian, pancang cerucuk & cor pondasi",
+    hint: "Standar biaya jasa borongan tukang bangunan 1 lantai di Pontianak",
   },
   {
-    key: "upahPerM2Struktur",
-    label: "Upah Tukang (Struktur + Dinding)",
+    key: "upahPerM2Lantai2",
+    label: "Upah Jasa Tukang (Bangunan 2 Lantai)",
     unit: "/ m²",
     group: "upah",
-    hint: "Borongan tenaga pondasi, kolom, dinding & plester",
-  },
-  {
-    key: "upahPerM2SiapHuni",
-    label: "Upah + Finishing (Siap Huni)",
-    unit: "/ m²",
-    group: "upah",
-    hint: "Tenaga + material finishing standar (keramik, plafon, cat, kusen)",
+    hint: "Standar biaya jasa borongan tukang bangunan 2 lantai di Pontianak",
   },
 ];
 
@@ -234,6 +225,7 @@ export interface RabResult {
   concreteVolumeM3: number;
   items: RabLineItem[];
   materialSubtotal: number;
+  laborRateUsed: number;
   laborCost: number;
   totalCost: number;
   estimatedWeeks: string;
@@ -399,18 +391,23 @@ export function calculateRAB(input: SimulatorInput): RabResult {
       unitPrice: prices.atapBajaRingan,
       subtotal: roofArea * prices.atapBajaRingan,
     });
+    items.push({
+      name: "Paket Finishing Standar (Keramik, Plafon, Cat & Kusen)",
+      qty: Math.ceil(buildingArea),
+      unit: "m²",
+      unitPrice: 950000,
+      subtotal: Math.ceil(buildingArea) * 950000,
+    });
   }
 
   const materialSubtotal = items.reduce((acc, item) => acc + item.subtotal, 0);
 
-  const laborRate =
-    pkg === "pondasi"
-      ? prices.upahPerM2Pondasi
-      : pkg === "struktur"
-        ? prices.upahPerM2Struktur
-        : prices.upahPerM2SiapHuni;
+  const baseLaborRate =
+    floors === 1 ? prices.upahPerM2Lantai1 : prices.upahPerM2Lantai2;
+  const laborRateUsed =
+    pkg === "pondasi" ? Math.round(baseLaborRate * 0.6) : baseLaborRate;
 
-  const laborCost = Math.round(buildingArea * laborRate);
+  const laborCost = Math.round(buildingArea * laborRateUsed);
   const totalCost = materialSubtotal + laborCost;
 
   const estimatedWeeks =
@@ -469,6 +466,7 @@ export function calculateRAB(input: SimulatorInput): RabResult {
     concreteVolumeM3,
     items,
     materialSubtotal,
+    laborRateUsed,
     laborCost,
     totalCost,
     estimatedWeeks,
