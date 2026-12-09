@@ -861,6 +861,14 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
                   Simulator Denah 3D &amp; RAB Rumah
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/material"
+                  className="font-bold text-[#073F32] hover:text-[#FF791C]"
+                >
+                  Harga &amp; Pesan Bahan Bangunan
+                </Link>
+              </li>
               {SEO_SERVICES.map((srv) => (
                 <li key={srv.slug}>
                   <Link
