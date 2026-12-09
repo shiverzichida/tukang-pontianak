@@ -8,6 +8,7 @@ import {
   type MaterialProduct,
   type ProductCategory,
   type ProductStatus,
+  type ProductVariant,
 } from "@/lib/productTypes";
 
 export {
@@ -17,6 +18,7 @@ export {
   type MaterialProduct,
   type ProductCategory,
   type ProductStatus,
+  type ProductVariant,
 };
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -59,6 +61,20 @@ export interface ProductInput {
   imageUrl?: string;
   featured?: boolean;
   seoSlug?: string;
+  variants?: ProductVariant[];
+}
+
+function sanitizeVariants(variants?: ProductVariant[]): ProductVariant[] | undefined {
+  if (!Array.isArray(variants) || variants.length === 0) return undefined;
+  const clean = variants
+    .filter((v) => v && v.label && v.label.trim())
+    .map((v, i) => ({
+      id: (v.id || `var-${i + 1}-${crypto.randomBytes(2).toString("hex")}`).trim(),
+      label: v.label.trim(),
+      spec: (v.spec || "").trim(),
+      price: Math.max(0, Math.round(Number(v.price) || 0)),
+    }));
+  return clean.length > 0 ? clean : undefined;
 }
 
 export async function createProduct(
@@ -66,6 +82,11 @@ export async function createProduct(
 ): Promise<MaterialProduct> {
   const products = await getProducts();
   const id = `prod-${crypto.randomBytes(4).toString("hex")}`;
+  const cleanVariants = sanitizeVariants(input.variants);
+  const basePrice = cleanVariants
+    ? cleanVariants[0].price
+    : Math.max(0, Math.round(Number(input.price) || 0));
+
   const product: MaterialProduct = {
     id,
     slug: `${slugify(input.name)}-${id.slice(-4)}`,
@@ -73,13 +94,14 @@ export async function createProduct(
     category: PRODUCT_CATEGORIES.includes(input.category)
       ? input.category
       : "Lainnya",
-    price: Math.max(0, Math.round(Number(input.price) || 0)),
+    price: basePrice,
     unit: input.unit.trim() || "pcs",
     status: PRODUCT_STATUSES.includes(input.status) ? input.status : "Tersedia",
     description: (input.description || "").trim(),
     imageUrl: (input.imageUrl || "").trim(),
     featured: Boolean(input.featured),
     seoSlug: input.seoSlug?.trim() || undefined,
+    variants: cleanVariants,
     updatedAt: new Date().toISOString(),
   };
 
@@ -97,6 +119,17 @@ export async function updateProduct(
   if (idx === -1) return null;
 
   const existing = products[idx];
+  const nextVariants =
+    input.variants !== undefined
+      ? sanitizeVariants(input.variants)
+      : existing.variants;
+  const nextPrice =
+    input.price !== undefined
+      ? Math.max(0, Math.round(Number(input.price) || 0))
+      : nextVariants
+        ? nextVariants[0].price
+        : existing.price;
+
   const updated: MaterialProduct = {
     ...existing,
     name: input.name !== undefined ? input.name.trim() : existing.name,
@@ -104,10 +137,7 @@ export async function updateProduct(
       input.category && PRODUCT_CATEGORIES.includes(input.category)
         ? input.category
         : existing.category,
-    price:
-      input.price !== undefined
-        ? Math.max(0, Math.round(Number(input.price) || 0))
-        : existing.price,
+    price: nextVariants ? nextVariants[0].price : nextPrice,
     unit: input.unit !== undefined ? input.unit.trim() || "pcs" : existing.unit,
     status:
       input.status && PRODUCT_STATUSES.includes(input.status)
@@ -121,6 +151,7 @@ export async function updateProduct(
       input.imageUrl !== undefined ? input.imageUrl.trim() : existing.imageUrl,
     featured:
       input.featured !== undefined ? Boolean(input.featured) : existing.featured,
+    variants: nextVariants,
     updatedAt: new Date().toISOString(),
   };
 

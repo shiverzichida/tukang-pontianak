@@ -40,6 +40,7 @@ export async function POST(request: Request) {
       description: body.description || "",
       imageUrl: body.imageUrl || "",
       featured: Boolean(body.featured),
+      variants: Array.isArray(body.variants) ? body.variants : undefined,
     });
 
     return NextResponse.json(created, { status: 201 });

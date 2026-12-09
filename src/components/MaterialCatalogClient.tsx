@@ -19,11 +19,15 @@ import {
   DEFAULT_PRODUCTS,
   PRODUCT_CATEGORIES,
   type MaterialProduct,
+  type ProductVariant,
 } from "@/lib/productTypes";
 import { getWaLink } from "@/lib/data";
 
 interface CartItem {
+  key: string;
   product: MaterialProduct;
+  variant?: ProductVariant;
+  unitPrice: number;
   qty: number;
 }
 
@@ -34,6 +38,9 @@ export default function MaterialCatalogClient() {
   const [sortBy, setSortBy] = useState<"featured" | "cheap" | "expensive">(
     "featured"
   );
+  const [selectedVariants, setSelectedVariants] = useState<
+    Record<string, string>
+  >({});
   const [activeProduct, setActiveProduct] = useState<MaterialProduct | null>(
     null
   );
@@ -50,6 +57,16 @@ export default function MaterialCatalogClient() {
       .catch(() => {});
   }, []);
 
+  const getSelectedVariant = (
+    product: MaterialProduct
+  ): ProductVariant | undefined => {
+    if (!product.variants || product.variants.length === 0) return undefined;
+    const chosenId = selectedVariants[product.id];
+    return (
+      product.variants.find((v) => v.id === chosenId) || product.variants[0]
+    );
+  };
+
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = products.filter((p) => {
@@ -57,44 +74,55 @@ export default function MaterialCatalogClient() {
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q);
+        p.category.toLowerCase().includes(q) ||
+        Boolean(
+          p.variants?.some(
+            (v) =>
+              v.label.toLowerCase().includes(q) ||
+              v.spec.toLowerCase().includes(q)
+          )
+        );
       const matchCat =
         selectedCategory === "Semua" || p.category === selectedCategory;
       return matchSearch && matchCat;
     });
 
     return [...list].sort((a, b) => {
-      if (sortBy === "cheap") return a.price - b.price;
-      if (sortBy === "expensive") return b.price - a.price;
+      const aPrice = a.variants?.[0]?.price ?? a.price;
+      const bPrice = b.variants?.[0]?.price ?? b.price;
+      if (sortBy === "cheap") return aPrice - bPrice;
+      if (sortBy === "expensive") return bPrice - aPrice;
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       return 0;
     });
   }, [products, search, selectedCategory, sortBy]);
 
-  const addToCart = (product: MaterialProduct) => {
+  const addToCart = (product: MaterialProduct, variant?: ProductVariant) => {
     if (product.status === "Habis") return;
+    const key = `${product.id}::${variant?.id || "default"}`;
+    const unitPrice = variant ? variant.price : product.price;
     setCart((prev) => {
-      const idx = prev.findIndex((c) => c.product.id === product.id);
+      const idx = prev.findIndex((c) => c.key === key);
       if (idx >= 0) {
         return prev.map((c, i) =>
           i === idx ? { ...c, qty: c.qty + 1 } : c
         );
       }
-      return [...prev, { product, qty: 1 }];
+      return [...prev, { key, product, variant, unitPrice, qty: 1 }];
     });
   };
 
-  const updateCartQty = (id: string, delta: number) => {
+  const updateCartQty = (key: string, delta: number) => {
     setCart((prev) =>
       prev
-        .map((c) => (c.product.id === id ? { ...c, qty: c.qty + delta } : c))
+        .map((c) => (c.key === key ? { ...c, qty: c.qty + delta } : c))
         .filter((c) => c.qty > 0)
     );
   };
 
   const cartTotalCount = cart.reduce((acc, c) => acc + c.qty, 0);
   const cartTotalAmount = cart.reduce(
-    (acc, c) => acc + c.product.price * c.qty,
+    (acc, c) => acc + c.unitPrice * c.qty,
     0
   );
 
@@ -105,10 +133,12 @@ export default function MaterialCatalogClient() {
       );
     }
     const lines = cart
-      .map(
-        (c, i) =>
-          `${i + 1}. ${c.product.name} (${c.qty} ${c.product.unit}) = ${formatRupiah(c.product.price * c.qty)}`
-      )
+      .map((c, i) => {
+        const label = c.variant
+          ? `${c.product.name} - ${c.variant.label} (${c.variant.spec})`
+          : c.product.name;
+        return `${i + 1}. ${label} (${c.qty} ${c.product.unit}) = ${formatRupiah(c.unitPrice * c.qty)}`;
+      })
       .join("\n");
     return getWaLink(
       `Halo TukangPontianak, saya ingin memesan bahan bangunan berikut:\n${lines}\n\nPerkiraan Total: ${formatRupiah(cartTotalAmount)}\nMohon info ongkir dan ketersediaan stok untuk pengiriman ke Pontianak.`
@@ -126,7 +156,7 @@ export default function MaterialCatalogClient() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari semen, pasir, batu split, besi beton, kayu cerucuk..."
+              placeholder="Cari besi 6, besi 10, 13 ulir, semen, pasir, batu split, cerucuk..."
               className="min-h-[44px] w-full rounded-xl border border-[#073F32]/15 bg-[#F7F6F0] pl-10 pr-4 text-sm font-semibold text-[#073F32] placeholder:font-normal focus:border-[#073F32] focus:outline-none"
             />
           </div>
@@ -193,7 +223,11 @@ export default function MaterialCatalogClient() {
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((item) => {
-            const inCart = cart.find((c) => c.product.id === item.id);
+            const activeVar = getSelectedVariant(item);
+            const displayPrice = activeVar ? activeVar.price : item.price;
+            const cartKey = `${item.id}::${activeVar?.id || "default"}`;
+            const inCart = cart.find((c) => c.key === cartKey);
+
             return (
               <div
                 key={item.id}
@@ -248,13 +282,51 @@ export default function MaterialCatalogClient() {
                     </h2>
                     <div className="mt-1.5 flex items-baseline gap-1.5">
                       <span className="text-2xl font-extrabold text-[#FF791C]">
-                        {formatRupiah(item.price)}
+                        {formatRupiah(displayPrice)}
                       </span>
                       <span className="text-xs font-bold text-[#073F32]/65">
                         / {item.unit}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#073F32]/75">
+
+                    {activeVar && (
+                      <p className="mt-1 text-xs font-bold text-[#073F32]">
+                        Varian: {activeVar.label}{" "}
+                        <span className="font-normal text-[#073F32]/70">
+                          ({activeVar.spec})
+                        </span>
+                      </p>
+                    )}
+
+                    {/* Variant Selector Chips */}
+                    {item.variants && item.variants.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {item.variants.map((v) => {
+                          const isChosen = activeVar?.id === v.id;
+                          return (
+                            <button
+                              key={v.id}
+                              type="button"
+                              onClick={() =>
+                                setSelectedVariants((prev) => ({
+                                  ...prev,
+                                  [item.id]: v.id,
+                                }))
+                              }
+                              className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                                isChosen
+                                  ? "border-[#073F32] bg-[#073F32] text-white"
+                                  : "border-[#073F32]/15 bg-[#F7F6F0] text-[#073F32] hover:border-[#FF791C]"
+                              }`}
+                            >
+                              {v.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#073F32]/75">
                       {item.description}
                     </p>
                   </div>
@@ -274,7 +346,7 @@ export default function MaterialCatalogClient() {
                     <div className="flex flex-1 items-center justify-between rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-2">
                       <button
                         type="button"
-                        onClick={() => updateCartQty(item.id, -1)}
+                        onClick={() => updateCartQty(cartKey, -1)}
                         className="flex min-h-[44px] min-w-[36px] items-center justify-center text-[#073F32]"
                       >
                         <Minus className="h-3.5 w-3.5" />
@@ -284,7 +356,7 @@ export default function MaterialCatalogClient() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => updateCartQty(item.id, 1)}
+                        onClick={() => updateCartQty(cartKey, 1)}
                         className="flex min-h-[44px] min-w-[36px] items-center justify-center text-[#073F32]"
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -294,7 +366,7 @@ export default function MaterialCatalogClient() {
                     <button
                       type="button"
                       disabled={item.status === "Habis"}
-                      onClick={() => addToCart(item)}
+                      onClick={() => addToCart(item, activeVar)}
                       className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white hover:bg-[#e56812] disabled:cursor-not-allowed disabled:bg-slate-300"
                     >
                       <ShoppingCart className="h-3.5 w-3.5" />
@@ -312,8 +384,7 @@ export default function MaterialCatalogClient() {
       <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#073F32] p-6 text-white sm:flex-row sm:items-center sm:p-8">
         <div>
           <p className="text-base font-extrabold sm:text-lg">
-            Bingung hitung butuh berapa sak semen, m³ pasir, atau batang
-            cerucuk?
+            Bingung hitung butuh berapa sak semen, m³ pasir, atau batang besi?
           </p>
           <p className="mt-1 text-xs text-white/80 sm:text-sm">
             Gunakan Simulator Denah 3D kami — langsung keluar jumlah kebutuhan
@@ -330,87 +401,133 @@ export default function MaterialCatalogClient() {
       </div>
 
       {/* MODAL DETAIL PRODUK */}
-      {activeProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="rounded-lg bg-[#F7F6F0] px-2.5 py-1 text-[11px] font-bold text-[#073F32]">
-                  {activeProduct.category}
-                </span>
-                <h3 className="mt-2 text-xl font-extrabold text-[#073F32]">
-                  {activeProduct.name}
-                </h3>
+      {activeProduct && (() => {
+        const modalVar = getSelectedVariant(activeProduct);
+        const modalPrice = modalVar ? modalVar.price : activeProduct.price;
+        const waDirectText = modalVar
+          ? `Halo TukangPontianak, saya ingin memesan "${activeProduct.name} - ${modalVar.label} (${modalVar.spec})" (${formatRupiah(modalPrice)} / ${activeProduct.unit}).`
+          : `Halo TukangPontianak, saya ingin memesan "${activeProduct.name}" (${formatRupiah(modalPrice)} / ${activeProduct.unit}).`;
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="rounded-lg bg-[#F7F6F0] px-2.5 py-1 text-[11px] font-bold text-[#073F32]">
+                    {activeProduct.category}
+                  </span>
+                  <h3 className="mt-2 text-xl font-extrabold text-[#073F32]">
+                    {activeProduct.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveProduct(null)}
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#073F32]/60 hover:bg-[#F7F6F0]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveProduct(null)}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#073F32]/60 hover:bg-[#F7F6F0]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            {activeProduct.imageUrl && (
-              <img
-                src={activeProduct.imageUrl}
-                alt={activeProduct.name}
-                className="mt-4 aspect-[16/10] w-full rounded-2xl border border-[#073F32]/10 object-cover"
-              />
-            )}
+              {activeProduct.imageUrl && (
+                <img
+                  src={activeProduct.imageUrl}
+                  alt={activeProduct.name}
+                  className="mt-4 aspect-[16/10] w-full rounded-2xl border border-[#073F32]/10 object-cover"
+                />
+              )}
 
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-2xl font-extrabold text-[#FF791C]">
-                {formatRupiah(activeProduct.price)}
-              </span>
-              <span className="text-sm font-bold text-[#073F32]/65">
-                / {activeProduct.unit}
-              </span>
-            </div>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-2xl font-extrabold text-[#FF791C]">
+                  {formatRupiah(modalPrice)}
+                </span>
+                <span className="text-sm font-bold text-[#073F32]/65">
+                  / {activeProduct.unit}
+                </span>
+              </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-[#073F32]/85">
-              {activeProduct.description}
-            </p>
+              {activeProduct.variants && activeProduct.variants.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-xs font-bold text-[#073F32]">
+                    Pilih Varian Ukuran / Merek:
+                  </p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {activeProduct.variants.map((v) => {
+                      const isChosen = modalVar?.id === v.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() =>
+                            setSelectedVariants((prev) => ({
+                              ...prev,
+                              [activeProduct.id]: v.id,
+                            }))
+                          }
+                          className={`min-h-[44px] rounded-xl border p-2.5 text-left transition ${
+                            isChosen
+                              ? "border-[#073F32] bg-[#EEF3EF]"
+                              : "border-[#073F32]/15 bg-[#F7F6F0]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 text-xs font-extrabold text-[#073F32]">
+                            <span>{v.label}</span>
+                            <span className="text-[#FF791C]">
+                              {formatRupiah(v.price)}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#073F32]/70">
+                            {v.spec}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
-            {activeProduct.seoSlug && (
-              <Link
-                href={`/material/${activeProduct.seoSlug}`}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#073F32] underline hover:text-[#FF791C]"
-              >
-                Lihat Panduan &amp; Spesifikasi Lengkap
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            )}
+              <p className="mt-3 text-sm leading-relaxed text-[#073F32]/85">
+                {activeProduct.description}
+              </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                disabled={activeProduct.status === "Habis"}
-                onClick={() => {
-                  addToCart(activeProduct);
-                  setActiveProduct(null);
-                  setCartOpen(true);
-                }}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2.5 text-xs font-bold text-[#073F32]"
-              >
-                <ShoppingCart className="h-4 w-4" />
-                + Tambah ke Keranjang
-              </button>
-              <a
-                href={getWaLink(
-                  `Halo TukangPontianak, saya ingin memesan "${activeProduct.name}" (${formatRupiah(activeProduct.price)} / ${activeProduct.unit}).`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF791C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#e56812]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Pesan Langsung WA
-              </a>
+              {activeProduct.seoSlug && (
+                <Link
+                  href={`/material/${activeProduct.seoSlug}`}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#073F32] underline hover:text-[#FF791C]"
+                >
+                  Lihat Panduan &amp; Spesifikasi Lengkap
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  disabled={activeProduct.status === "Habis"}
+                  onClick={() => {
+                    addToCart(activeProduct, modalVar);
+                    setActiveProduct(null);
+                    setCartOpen(true);
+                  }}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2.5 text-xs font-bold text-[#073F32]"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  + Tambah ke Keranjang
+                </button>
+                <a
+                  href={getWaLink(waDirectText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF791C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#e56812]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Pesan Langsung WA
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* MODAL KERANJANG WHATSAPP */}
       {cartOpen && (
@@ -442,29 +559,30 @@ export default function MaterialCatalogClient() {
                 <div className="mt-4 space-y-3">
                   {cart.map((c) => (
                     <div
-                      key={c.product.id}
+                      key={c.key}
                       className="flex items-center justify-between gap-3 rounded-2xl border border-[#073F32]/10 bg-[#F7F6F0] p-3"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-xs font-extrabold text-[#073F32]">
                           {c.product.name}
+                          {c.variant ? ` • ${c.variant.label}` : ""}
                         </p>
                         <p className="text-[11px] font-bold text-[#FF791C]">
-                          {formatRupiah(c.product.price * c.qty)} (
+                          {formatRupiah(c.unitPrice * c.qty)} (
                           {c.qty.toLocaleString("id-ID")} {c.product.unit})
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
-                          onClick={() => updateCartQty(c.product.id, -1)}
+                          onClick={() => updateCartQty(c.key, -1)}
                           className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-white text-[#073F32]"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
-                          onClick={() => updateCartQty(c.product.id, 1)}
+                          onClick={() => updateCartQty(c.key, 1)}
                           className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-white text-[#073F32]"
                         >
                           <Plus className="h-3.5 w-3.5" />

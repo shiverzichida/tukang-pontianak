@@ -32,6 +32,7 @@ import {
   type MaterialProduct,
   type ProductCategory,
   type ProductStatus,
+  type ProductVariant,
 } from "@/lib/productTypes";
 
 interface ProductFormState {
@@ -43,6 +44,7 @@ interface ProductFormState {
   description: string;
   imageUrl: string;
   featured: boolean;
+  variants: ProductVariant[];
 }
 
 const EMPTY_FORM: ProductFormState = {
@@ -54,6 +56,7 @@ const EMPTY_FORM: ProductFormState = {
   description: "",
   imageUrl: "",
   featured: false,
+  variants: [],
 };
 
 export default function AdminClient() {
@@ -165,6 +168,7 @@ export default function AdminClient() {
       description: prod.description,
       imageUrl: prod.imageUrl,
       featured: prod.featured,
+      variants: prod.variants ? prod.variants.map((v) => ({ ...v })) : [],
     });
     setModalOpen(true);
   };
@@ -859,6 +863,105 @@ export default function AdminClient() {
                 />
                 Tampilkan sebagai Produk Unggulan (di urutan atas)
               </label>
+
+              {/* VARIAN PRODUK */}
+              <div className="rounded-2xl border border-[#073F32]/15 bg-[#F7F6F0] p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-[#073F32]">
+                    Varian Ukuran / Merek ({form.variants.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        variants: [
+                          ...prev.variants,
+                          {
+                            id: `var-${Date.now()}`,
+                            label: "",
+                            spec: "",
+                            price: prev.price || 0,
+                          },
+                        ],
+                      }))
+                    }
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#073F32] px-2.5 py-1 text-[11px] font-bold text-white"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Tambah Varian
+                  </button>
+                </div>
+
+                {form.variants.length > 0 && (
+                  <div className="mt-3 space-y-2.5">
+                    {form.variants.map((v, idx) => (
+                      <div
+                        key={v.id}
+                        className="grid grid-cols-12 items-center gap-2 rounded-xl bg-white p-2"
+                      >
+                        <input
+                          type="text"
+                          value={v.label}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              variants: prev.variants.map((item, i) =>
+                                i === idx ? { ...item, label: e.target.value } : item
+                              ),
+                            }))
+                          }
+                          placeholder="Nama (mis: 10 TJ)"
+                          className="col-span-4 min-h-[36px] rounded-lg border border-[#073F32]/15 px-2 text-xs font-bold text-[#073F32]"
+                        />
+                        <input
+                          type="text"
+                          value={v.spec}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              variants: prev.variants.map((item, i) =>
+                                i === idx ? { ...item, spec: e.target.value } : item
+                              ),
+                            }))
+                          }
+                          placeholder="Fisik 9,5 mm"
+                          className="col-span-4 min-h-[36px] rounded-lg border border-[#073F32]/15 px-2 text-xs text-[#073F32]"
+                        />
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={v.price.toLocaleString("id-ID")}
+                          onChange={(e) => {
+                            const raw = e.target.value.replace(/\D/g, "");
+                            setForm((prev) => ({
+                              ...prev,
+                              variants: prev.variants.map((item, i) =>
+                                i === idx
+                                  ? { ...item, price: raw ? Number(raw) : 0 }
+                                  : item
+                              ),
+                            }));
+                          }}
+                          className="col-span-3 min-h-[36px] rounded-lg border border-[#073F32]/15 px-2 text-xs font-extrabold text-[#FF791C]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setForm((prev) => ({
+                              ...prev,
+                              variants: prev.variants.filter((_, i) => i !== idx),
+                            }))
+                          }
+                          className="col-span-1 flex min-h-[36px] items-center justify-center text-red-600"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <div className="flex gap-2.5 pt-2">
                 <button
