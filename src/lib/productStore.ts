@@ -1,0 +1,138 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import crypto from "node:crypto";
+import {
+  DEFAULT_PRODUCTS,
+  PRODUCT_CATEGORIES,
+  PRODUCT_STATUSES,
+  type MaterialProduct,
+  type ProductCategory,
+  type ProductStatus,
+} from "@/lib/productTypes";
+
+export {
+  DEFAULT_PRODUCTS,
+  PRODUCT_CATEGORIES,
+  PRODUCT_STATUSES,
+  type MaterialProduct,
+  type ProductCategory,
+  type ProductStatus,
+};
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const PRODUCT_FILE = path.join(DATA_DIR, "products.json");
+
+function slugify(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") || "produk"
+  );
+}
+
+async function writeProducts(products: MaterialProduct[]): Promise<void> {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(PRODUCT_FILE, JSON.stringify(products, null, 2), "utf8");
+}
+
+export async function getProducts(): Promise<MaterialProduct[]> {
+  try {
+    const raw = await fs.readFile(PRODUCT_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed as MaterialProduct[];
+    }
+    return [...DEFAULT_PRODUCTS];
+  } catch {
+    return [...DEFAULT_PRODUCTS];
+  }
+}
+
+export interface ProductInput {
+  name: string;
+  category: ProductCategory;
+  price: number;
+  unit: string;
+  status: ProductStatus;
+  description: string;
+  imageUrl?: string;
+  featured?: boolean;
+  seoSlug?: string;
+}
+
+export async function createProduct(
+  input: ProductInput
+): Promise<MaterialProduct> {
+  const products = await getProducts();
+  const id = `prod-${crypto.randomBytes(4).toString("hex")}`;
+  const product: MaterialProduct = {
+    id,
+    slug: `${slugify(input.name)}-${id.slice(-4)}`,
+    name: input.name.trim(),
+    category: PRODUCT_CATEGORIES.includes(input.category)
+      ? input.category
+      : "Lainnya",
+    price: Math.max(0, Math.round(Number(input.price) || 0)),
+    unit: input.unit.trim() || "pcs",
+    status: PRODUCT_STATUSES.includes(input.status) ? input.status : "Tersedia",
+    description: (input.description || "").trim(),
+    imageUrl: (input.imageUrl || "").trim(),
+    featured: Boolean(input.featured),
+    seoSlug: input.seoSlug?.trim() || undefined,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const next = [product, ...products];
+  await writeProducts(next);
+  return product;
+}
+
+export async function updateProduct(
+  id: string,
+  input: Partial<ProductInput>
+): Promise<MaterialProduct | null> {
+  const products = await getProducts();
+  const idx = products.findIndex((p) => p.id === id);
+  if (idx === -1) return null;
+
+  const existing = products[idx];
+  const updated: MaterialProduct = {
+    ...existing,
+    name: input.name !== undefined ? input.name.trim() : existing.name,
+    category:
+      input.category && PRODUCT_CATEGORIES.includes(input.category)
+        ? input.category
+        : existing.category,
+    price:
+      input.price !== undefined
+        ? Math.max(0, Math.round(Number(input.price) || 0))
+        : existing.price,
+    unit: input.unit !== undefined ? input.unit.trim() || "pcs" : existing.unit,
+    status:
+      input.status && PRODUCT_STATUSES.includes(input.status)
+        ? input.status
+        : existing.status,
+    description:
+      input.description !== undefined
+        ? input.description.trim()
+        : existing.description,
+    imageUrl:
+      input.imageUrl !== undefined ? input.imageUrl.trim() : existing.imageUrl,
+    featured:
+      input.featured !== undefined ? Boolean(input.featured) : existing.featured,
+    updatedAt: new Date().toISOString(),
+  };
+
+  products[idx] = updated;
+  await writeProducts(products);
+  return updated;
+}
+
+export async function deleteProduct(id: string): Promise<boolean> {
+  const products = await getProducts();
+  const filtered = products.filter((p) => p.id !== id);
+  if (filtered.length === products.length) return false;
+  await writeProducts(filtered);
+  return true;
+}

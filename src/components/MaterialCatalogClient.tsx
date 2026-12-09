@@ -1,161 +1,536 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { MessageCircle, ArrowRight, Package, Box } from "lucide-react";
 import {
-  DEFAULT_MATERIAL_PRICES,
-  formatRupiah,
-  type MaterialPrices,
-} from "@/lib/simulatorData";
-import { SEO_MATERIALS } from "@/lib/materialSeoData";
+  MessageCircle,
+  Search,
+  Package,
+  Box,
+  ShoppingCart,
+  Plus,
+  Minus,
+  X,
+  ArrowRight,
+  Trash2,
+} from "lucide-react";
+import { formatRupiah } from "@/lib/simulatorData";
+import {
+  DEFAULT_PRODUCTS,
+  PRODUCT_CATEGORIES,
+  type MaterialProduct,
+} from "@/lib/productTypes";
 import { getWaLink } from "@/lib/data";
 
+interface CartItem {
+  product: MaterialProduct;
+  qty: number;
+}
+
 export default function MaterialCatalogClient() {
-  const [prices, setPrices] = useState<MaterialPrices>(DEFAULT_MATERIAL_PRICES);
+  const [products, setProducts] = useState<MaterialProduct[]>(DEFAULT_PRODUCTS);
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const [sortBy, setSortBy] = useState<"featured" | "cheap" | "expensive">(
+    "featured"
+  );
+  const [activeProduct, setActiveProduct] = useState<MaterialProduct | null>(
+    null
+  );
+
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
-    fetch("/api/prices", { cache: "no-store" })
+    fetch("/api/products", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data) setPrices((prev) => ({ ...prev, ...data }));
+        if (Array.isArray(data) && data.length > 0) setProducts(data);
       })
       .catch(() => {});
   }, []);
 
-  const extraItems: {
-    name: string;
-    unit: string;
-    price: number;
-    desc: string;
-  }[] = [
-    {
-      name: "Besi Begel / Cincin (Ø6/8)",
-      unit: "batang",
-      price: prices.besiBegel,
-      desc: "Panjang 12m untuk cincin pengikat sloof dan kolom.",
-    },
-    {
-      name: "Kawat Bendrat & Paku Bekisting",
-      unit: "kg",
-      price: prices.kawatPaku,
-      desc: "Kawat ikat besi beton dan paku ukuran 5–10 cm.",
-    },
-    {
-      name: "Papan Mal / Bekisting",
-      unit: "lembar",
-      price: prices.papanMal,
-      desc: "Papan cetakan cor tapak cakar ayam, sloof & kolom.",
-    },
-    {
-      name: "Rangka Baja Ringan & Atap",
-      unit: "m²",
-      price: prices.atapBajaRingan,
-      desc: "Kanal C, reng baja ringan & penutup atap spandek/metal.",
-    },
-  ];
+  const filteredProducts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = products.filter((p) => {
+      const matchSearch =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q);
+      const matchCat =
+        selectedCategory === "Semua" || p.category === selectedCategory;
+      return matchSearch && matchCat;
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === "cheap") return a.price - b.price;
+      if (sortBy === "expensive") return b.price - a.price;
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      return 0;
+    });
+  }, [products, search, selectedCategory, sortBy]);
+
+  const addToCart = (product: MaterialProduct) => {
+    if (product.status === "Habis") return;
+    setCart((prev) => {
+      const idx = prev.findIndex((c) => c.product.id === product.id);
+      if (idx >= 0) {
+        return prev.map((c, i) =>
+          i === idx ? { ...c, qty: c.qty + 1 } : c
+        );
+      }
+      return [...prev, { product, qty: 1 }];
+    });
+  };
+
+  const updateCartQty = (id: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((c) => (c.product.id === id ? { ...c, qty: c.qty + delta } : c))
+        .filter((c) => c.qty > 0)
+    );
+  };
+
+  const cartTotalCount = cart.reduce((acc, c) => acc + c.qty, 0);
+  const cartTotalAmount = cart.reduce(
+    (acc, c) => acc + c.product.price * c.qty,
+    0
+  );
+
+  const checkoutWaHref = useMemo(() => {
+    if (cart.length === 0) {
+      return getWaLink(
+        "Halo TukangPontianak, saya ingin menanyakan stok dan harga bahan bangunan."
+      );
+    }
+    const lines = cart
+      .map(
+        (c, i) =>
+          `${i + 1}. ${c.product.name} (${c.qty} ${c.product.unit}) = ${formatRupiah(c.product.price * c.qty)}`
+      )
+      .join("\n");
+    return getWaLink(
+      `Halo TukangPontianak, saya ingin memesan bahan bangunan berikut:\n${lines}\n\nPerkiraan Total: ${formatRupiah(cartTotalAmount)}\nMohon info ongkir dan ketersediaan stok untuk pengiriman ke Pontianak.`
+    );
+  }, [cart, cartTotalAmount]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {SEO_MATERIALS.map((item) => {
-          const price = prices[item.priceKey];
-          const waHref = getWaLink(
-            `Halo TukangPontianak, saya ingin pesan / tanya harga "${item.name}" (${formatRupiah(price)} / ${item.unit}).`
-          );
+    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8">
+      {/* Search, Filter & Sort Toolbar */}
+      <div className="rounded-3xl border border-[#073F32]/10 bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#073F32]/45" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari semen, pasir, batu split, besi beton, kayu cerucuk..."
+              className="min-h-[44px] w-full rounded-xl border border-[#073F32]/15 bg-[#F7F6F0] pl-10 pr-4 text-sm font-semibold text-[#073F32] placeholder:font-normal focus:border-[#073F32] focus:outline-none"
+            />
+          </div>
 
-          return (
-            <div
-              key={item.slug}
-              className="flex flex-col justify-between rounded-3xl border border-[#073F32]/10 bg-white p-6 shadow-xs transition hover:shadow-md"
+          <div className="flex items-center gap-2">
+            <select
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(e.target.value as "featured" | "cheap" | "expensive")
+              }
+              className="min-h-[44px] rounded-xl border border-[#073F32]/15 bg-[#F7F6F0] px-3.5 text-xs font-bold text-[#073F32] focus:outline-none"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F7F6F0] text-[#073F32]">
-                    <Package className="h-5 w-5" />
+              <option value="featured">Urutkan: Unggulan</option>
+              <option value="cheap">Harga Termurah</option>
+              <option value="expensive">Harga Termahal</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#073F32] px-4 py-2 text-xs font-bold text-white"
+            >
+              <ShoppingCart className="h-4 w-4 text-[#FF791C]" />
+              <span>Keranjang</span>
+              {cartTotalCount > 0 && (
+                <span className="rounded-full bg-[#FF791C] px-2 py-0.5 text-[11px] font-extrabold text-white">
+                  {cartTotalCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {["Semua", ...PRODUCT_CATEGORIES].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                selectedCategory === cat
+                  ? "bg-[#FF791C] text-white shadow-xs"
+                  : "border border-[#073F32]/15 bg-[#F7F6F0] text-[#073F32] hover:border-[#FF791C]"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      {filteredProducts.length === 0 ? (
+        <div className="mt-8 rounded-3xl border border-[#073F32]/10 bg-white p-10 text-center">
+          <p className="text-base font-extrabold text-[#073F32]">
+            Produk tidak ditemukan.
+          </p>
+          <p className="mt-1 text-sm text-[#073F32]/70">
+            Coba kata kunci lain atau tanyakan langsung kebutuhan material Anda
+            via WhatsApp.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((item) => {
+            const inCart = cart.find((c) => c.product.id === item.id);
+            return (
+              <div
+                key={item.id}
+                className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#073F32]/10 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div>
+                  {/* 16:10 Image / Branded Placeholder */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF3EF]">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F7F6F0] to-[#E5ECE6] text-[#073F32]/40">
+                        <Package className="h-12 w-12" />
+                        <span className="mt-1 text-[11px] font-bold uppercase tracking-wider">
+                          {item.category}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Badges */}
+                    <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold shadow-xs ${
+                          item.status === "Tersedia"
+                            ? "bg-[#16A34A] text-white"
+                            : item.status === "Pre-Order"
+                              ? "bg-amber-500 text-white"
+                              : "bg-red-600 text-white"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                      {item.featured && (
+                        <span className="rounded-full bg-[#073F32] px-2.5 py-1 text-[11px] font-extrabold text-white shadow-xs">
+                          Unggulan
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <span className="rounded-full bg-[#FFF7F0] px-3 py-1 text-xs font-extrabold text-[#FF791C]">
-                    / {item.unit}
+
+                  {/* Content */}
+                  <div className="p-5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#073F32]/55">
+                      {item.category}
+                    </span>
+                    <h2 className="mt-1 text-lg font-extrabold text-[#073F32]">
+                      {item.name}
+                    </h2>
+                    <div className="mt-1.5 flex items-baseline gap-1.5">
+                      <span className="text-2xl font-extrabold text-[#FF791C]">
+                        {formatRupiah(item.price)}
+                      </span>
+                      <span className="text-xs font-bold text-[#073F32]/65">
+                        / {item.unit}
+                      </span>
+                    </div>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#073F32]/75">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex gap-2 border-t border-[#073F32]/10 p-4 pt-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProduct(item)}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[#073F32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
+                  >
+                    Detail
+                  </button>
+
+                  {inCart ? (
+                    <div className="flex flex-1 items-center justify-between rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-2">
+                      <button
+                        type="button"
+                        onClick={() => updateCartQty(item.id, -1)}
+                        className="flex min-h-[44px] min-w-[36px] items-center justify-center text-[#073F32]"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="text-xs font-extrabold text-[#073F32]">
+                        {inCart.qty.toLocaleString("id-ID")} {item.unit}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateCartQty(item.id, 1)}
+                        className="flex min-h-[44px] min-w-[36px] items-center justify-center text-[#073F32]"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={item.status === "Habis"}
+                      onClick={() => addToCart(item)}
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white hover:bg-[#e56812] disabled:cursor-not-allowed disabled:bg-slate-300"
+                    >
+                      <ShoppingCart className="h-3.5 w-3.5" />
+                      {item.status === "Habis" ? "Stok Habis" : "+ Keranjang"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Simulator CTA Banner */}
+      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#073F32] p-6 text-white sm:flex-row sm:items-center sm:p-8">
+        <div>
+          <p className="text-base font-extrabold sm:text-lg">
+            Bingung hitung butuh berapa sak semen, m³ pasir, atau batang
+            cerucuk?
+          </p>
+          <p className="mt-1 text-xs text-white/80 sm:text-sm">
+            Gunakan Simulator Denah 3D kami — langsung keluar jumlah kebutuhan
+            bahan dan RAB otomatis.
+          </p>
+        </div>
+        <Link
+          href="/simulator"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#FF791C] px-5 py-3 text-xs font-bold text-white hover:bg-[#e56812]"
+        >
+          <Box className="h-4 w-4" />
+          Hitung di Simulator 3D
+        </Link>
+      </div>
+
+      {/* MODAL DETAIL PRODUK */}
+      {activeProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="rounded-lg bg-[#F7F6F0] px-2.5 py-1 text-[11px] font-bold text-[#073F32]">
+                  {activeProduct.category}
+                </span>
+                <h3 className="mt-2 text-xl font-extrabold text-[#073F32]">
+                  {activeProduct.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveProduct(null)}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#073F32]/60 hover:bg-[#F7F6F0]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {activeProduct.imageUrl && (
+              <img
+                src={activeProduct.imageUrl}
+                alt={activeProduct.name}
+                className="mt-4 aspect-[16/10] w-full rounded-2xl border border-[#073F32]/10 object-cover"
+              />
+            )}
+
+            <div className="mt-4 flex items-baseline gap-2">
+              <span className="text-2xl font-extrabold text-[#FF791C]">
+                {formatRupiah(activeProduct.price)}
+              </span>
+              <span className="text-sm font-bold text-[#073F32]/65">
+                / {activeProduct.unit}
+              </span>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-[#073F32]/85">
+              {activeProduct.description}
+            </p>
+
+            {activeProduct.seoSlug && (
+              <Link
+                href={`/material/${activeProduct.seoSlug}`}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#073F32] underline hover:text-[#FF791C]"
+              >
+                Lihat Panduan &amp; Spesifikasi Lengkap
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                disabled={activeProduct.status === "Habis"}
+                onClick={() => {
+                  addToCart(activeProduct);
+                  setActiveProduct(null);
+                  setCartOpen(true);
+                }}
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2.5 text-xs font-bold text-[#073F32]"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                + Tambah ke Keranjang
+              </button>
+              <a
+                href={getWaLink(
+                  `Halo TukangPontianak, saya ingin memesan "${activeProduct.name}" (${formatRupiah(activeProduct.price)} / ${activeProduct.unit}).`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF791C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#e56812]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Pesan Langsung WA
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL KERANJANG WHATSAPP */}
+      {cartOpen && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4">
+          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl">
+            <div className="flex items-center justify-between border-b border-[#073F32]/10 pb-3">
+              <div className="flex items-center gap-2">
+                <ShoppingCart className="h-5 w-5 text-[#FF791C]" />
+                <h3 className="text-lg font-extrabold text-[#073F32]">
+                  Keranjang Pesanan Bahan
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCartOpen(false)}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#073F32]/60 hover:bg-[#F7F6F0]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {cart.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[#073F32]/70">
+                Keranjang masih kosong. Pilih bahan bangunan yang ingin Anda
+                pesan terlebih dahulu.
+              </p>
+            ) : (
+              <>
+                <div className="mt-4 space-y-3">
+                  {cart.map((c) => (
+                    <div
+                      key={c.product.id}
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#073F32]/10 bg-[#F7F6F0] p-3"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-extrabold text-[#073F32]">
+                          {c.product.name}
+                        </p>
+                        <p className="text-[11px] font-bold text-[#FF791C]">
+                          {formatRupiah(c.product.price * c.qty)} (
+                          {c.qty.toLocaleString("id-ID")} {c.product.unit})
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => updateCartQty(c.product.id, -1)}
+                          className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-white text-[#073F32]"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateCartQty(c.product.id, 1)}
+                          className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-white text-[#073F32]"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#073F32]/10 pt-4">
+                  <span className="text-xs font-bold text-[#073F32]/75">
+                    Perkiraan Total
+                  </span>
+                  <span className="text-xl font-extrabold text-[#FF791C]">
+                    {formatRupiah(cartTotalAmount)}
                   </span>
                 </div>
 
-                <h2 className="mt-4 text-lg font-extrabold text-[#073F32]">
-                  {item.name}
-                </h2>
-                <p className="mt-1 text-2xl font-extrabold text-[#FF791C]">
-                  {formatRupiah(price)}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#073F32]/75">
-                  {item.heroDesc}
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-[#073F32]/10 pt-4">
-                <Link
-                  href={`/material/${item.slug}`}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-xl border border-[#073F32]/20 bg-white px-3 py-2 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
-                >
-                  Detail
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF791C] px-3 py-2 text-xs font-bold text-white hover:bg-[#e56812]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Pesan WA
-                </a>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Material Struktur Pendukung Lainnya */}
-      <div className="mt-10 rounded-3xl border border-[#073F32]/10 bg-white p-6">
-        <h2 className="text-lg font-extrabold text-[#073F32]">
-          Material Struktur &amp; Atap Lainnya
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {extraItems.map((ex) => (
-            <div
-              key={ex.name}
-              className="rounded-2xl border border-[#073F32]/10 bg-[#F7F6F0] p-4"
-            >
-              <p className="text-sm font-extrabold text-[#073F32]">{ex.name}</p>
-              <p className="mt-1 text-lg font-extrabold text-[#FF791C]">
-                {formatRupiah(ex.price)}{" "}
-                <span className="text-xs font-bold text-[#073F32]/65">
-                  / {ex.unit}
-                </span>
-              </p>
-              <p className="mt-1.5 text-xs text-[#073F32]/75">{ex.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#073F32] p-5 text-white sm:flex-row sm:items-center">
-          <div>
-            <p className="text-sm font-extrabold">
-              Bingung hitung butuh berapa sak semen, m³ pasir, atau batang
-              cerucuk?
-            </p>
-            <p className="mt-0.5 text-xs text-white/80">
-              Coba Simulator Denah 3D kami — langsung keluar jumlah kebutuhan
-              bahan otomatis.
-            </p>
+                <div className="mt-4 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCart([])}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 text-xs font-bold text-red-700"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Kosongkan
+                  </button>
+                  <a
+                    href={checkoutWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15803d]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Kirim Pesanan ke WhatsApp
+                  </a>
+                </div>
+              </>
+            )}
           </div>
-          <Link
-            href="/simulator"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#FF791C] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#e56812]"
-          >
-            <Box className="h-4 w-4" />
-            Hitung di Simulator 3D
-          </Link>
         </div>
-      </div>
+      )}
+
+      {/* STICKY CART BAR WHEN ITEMS > 0 */}
+      {cartTotalCount > 0 && !cartOpen && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#073F32]/15 bg-white/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <div>
+              <p className="text-[11px] font-bold text-[#073F32]/70">
+                {cartTotalCount} item di keranjang bahan
+              </p>
+              <p className="text-lg font-extrabold text-[#FF791C]">
+                {formatRupiah(cartTotalAmount)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#16A34A] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#15803d]"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              Lihat &amp; Pesan via WA
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
