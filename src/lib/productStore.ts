@@ -43,7 +43,16 @@ export async function getProducts(): Promise<MaterialProduct[]> {
     const raw = await fs.readFile(PRODUCT_FILE, "utf8");
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return parsed as MaterialProduct[];
+      const defaultMap = new Map(DEFAULT_PRODUCTS.map((d) => [d.id, d]));
+      return (parsed as MaterialProduct[]).map((item) => {
+        if (!item.imageUrl) {
+          const def = defaultMap.get(item.id);
+          if (def?.imageUrl) {
+            return { ...item, imageUrl: def.imageUrl };
+          }
+        }
+        return item;
+      });
     }
     return [...DEFAULT_PRODUCTS];
   } catch {

@@ -55,7 +55,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 6 polos untuk cincin begel, kolom praktis, dan tulangan ringan. Pilih varian merek & ukuran fisik.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-polos.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -81,7 +81,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 8 polos untuk begel sloof, kolom praktis, dan tulangan lantai. Tersedia berbagai ukuran fisik SNI.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-polos.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -104,7 +104,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 10 polos untuk tulangan utama rumah 1 lantai, sloof, kolom, dan ring balk.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-polos.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -126,7 +126,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 10 ulir dengan daya ikat beton lebih tinggi untuk pondasi cakar ayam, sloof, dan dak lantai.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -147,7 +147,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 12 polos untuk struktur kolom utama, balok lantai 2, dan tapak cakar ayam berat.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-polos.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -172,7 +172,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 13 ulir pilihan utama kontraktor rumah 2 lantai dan ruko di Pontianak.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: true,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -210,7 +210,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 16 ulir beban berat untuk kolom ruko 2–3 lantai, balok bentang lebar, dan pondasi berat.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: false,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -235,7 +235,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 19 ulir untuk struktur komersial, gudang, ruko bertingkat, dan balok induk.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: false,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -264,7 +264,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 22 ulir sertifikat SNI untuk proyek gedung bertingkat, bore pile, dan konstruksi berat.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: false,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -287,7 +287,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Besi beton 25 ulir sertifikat SNI kapasitas tinggi untuk pondasi dalam, kolom utama bangunan besar.",
-    imageUrl: "",
+    imageUrl: "/images/materials/besi-ulir.jpg",
     featured: false,
     seoSlug: "beli-besi-beton-pontianak",
     variants: [
@@ -310,7 +310,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Tiang pancang kayu galam/belian panjang 4 meter untuk perkuatan pondasi cakar ayam di tanah gambut Pontianak & Kubu Raya.",
-    imageUrl: "",
+    imageUrl: "/images/materials/kayu-cerucuk.jpg",
     featured: true,
     seoSlug: "jual-kayu-cerucuk-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -325,7 +325,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Pengadaan tanah timbun laterit dan pasir urug per rit dump truck untuk meninggikan kavling dan lantai rumah bebas genangan.",
-    imageUrl: "",
+    imageUrl: "/images/materials/tanah-timbun.jpg",
     featured: false,
     seoSlug: "jual-tanah-timbun-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -340,7 +340,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Pasir bersih minim lumpur dengan takaran kubikasi jelas, cocok untuk cor sloof, tapak cakar ayam, dan plesteran dinding.",
-    imageUrl: "",
+    imageUrl: "/images/materials/pasir-cor.jpg",
     featured: true,
     seoSlug: "beli-pasir-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -355,7 +355,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Batu pecah mesin keras ukuran 1–2 cm dan 2–3 cm untuk mutu beton struktur rumah dan ruko bertingkat.",
-    imageUrl: "",
+    imageUrl: "/images/materials/batu-split.jpg",
     featured: true,
     seoSlug: "beli-batu-split-koral-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -370,7 +370,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Semen Portland kemasan 50 kg stok selalu baru dan kering untuk cor beton, pasangan dinding, serta plester aci.",
-    imageUrl: "",
+    imageUrl: "/images/materials/semen.jpg",
     featured: true,
     seoSlug: "beli-semen-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -385,7 +385,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Kawat pengikat rangka besi beton dan paku kayu berbagai ukuran (5 cm, 7 cm, 10 cm).",
-    imageUrl: "",
+    imageUrl: "/images/materials/kawat-paku.jpg",
     featured: false,
     updatedAt: "2026-12-09T00:00:00.000Z",
   },
@@ -399,7 +399,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Papan bekisting untuk cetakan cor sloof, kolom, dan ring balk di lapangan.",
-    imageUrl: "",
+    imageUrl: "/images/materials/papan-mal.jpg",
     featured: false,
     updatedAt: "2026-12-09T00:00:00.000Z",
   },
@@ -413,7 +413,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Material dinding ringan dan presisi yang ideal untuk mengurangi beban struktur di atas tanah gambut Pontianak.",
-    imageUrl: "",
+    imageUrl: "/images/materials/batako.jpg",
     featured: true,
     seoSlug: "beli-batako-hebel-pontianak",
     updatedAt: "2026-12-09T00:00:00.000Z",
@@ -428,7 +428,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     status: "Tersedia",
     description:
       "Paket rangka atap baja ringan kanal C + reng berikut penutup atap spandek/metal anti karat dan anti rayap.",
-    imageUrl: "",
+    imageUrl: "/images/materials/baja-ringan.jpg",
     featured: false,
     updatedAt: "2026-12-09T00:00:00.000Z",
   },
