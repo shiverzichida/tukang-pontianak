@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { MaterialProduct } from "@/lib/productTypes";
 import {
+  DEFAULT_BANK_INFO,
   INVOICE_STATUSES,
   calcInvoiceSubtotal,
   formatRupiahInvoice,
@@ -79,7 +80,7 @@ function buildEmptyForm(existing: Invoice[]): InvoiceFormState {
     projectVolumeSummary: "",
     items: [createEmptyItem()],
     dpAmount: 0,
-    bankInfo: "",
+    bankInfo: DEFAULT_BANK_INFO,
     notes:
       "Konfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
   };

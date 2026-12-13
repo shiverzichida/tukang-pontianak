@@ -126,6 +126,9 @@ export function terbilangRupiah(amount: number): string {
   return `${terbilangSegment(num).replace(/\s+/g, " ").trim()} Rupiah`;
 }
 
+export const DEFAULT_BANK_INFO =
+  "Bank BCA - 5125078653\na.n. Nahel Al Fath Ichida";
+
 export const DEFAULT_INVOICES: Invoice[] = [
   {
     id: "inv-ecosolusindo-001",
@@ -156,7 +159,7 @@ export const DEFAULT_INVOICES: Invoice[] = [
       },
     ],
     dpAmount: 0,
-    bankInfo: "",
+    bankInfo: DEFAULT_BANK_INFO,
     notes:
       "Rincian di atas mencakup jasa pemancangan (1 paket / 256 batang) serta pengadaan 256 batang kayu cerucuk jumbo panjang 4 meter.\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
     createdAt: "2026-12-13T13:36:47.000Z",

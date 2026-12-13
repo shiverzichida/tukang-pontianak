@@ -42,10 +42,10 @@ export default function InvoiceDocument({
 
   return (
     <article
-      className="invoice-sheet relative mx-auto flex w-full max-w-[210mm] flex-col justify-between overflow-hidden bg-white text-[#162722] shadow-lg print:m-0 print:min-h-[297mm] print:w-[210mm] print:max-w-none print:shadow-none"
+      className="invoice-sheet relative mx-auto flex w-full max-w-[210mm] flex-col justify-between overflow-hidden bg-white text-[#162722] shadow-lg print:m-0 print:min-h-[296mm] print:w-[210mm] print:max-w-none print:shadow-none"
       style={{
-        minHeight: "297mm",
-        padding: "16mm 18mm 14mm 18mm",
+        minHeight: "296mm",
+        padding: "13mm 17mm 11mm 17mm",
         printColorAdjust: "exact",
         WebkitPrintColorAdjust: "exact",
       }}
@@ -273,12 +273,12 @@ export default function InvoiceDocument({
             </div>
 
             {bankLines.length > 0 && (
-              <div className="rounded-lg border border-[#073F32]/15 bg-white px-3.5 py-2.5 text-[10.5px] leading-relaxed text-[#2f433d]">
+              <div className="rounded-lg border border-[#073F32]/15 border-l-4 border-l-[#FF791C] bg-white px-3.5 py-2.5 text-[10.5px] leading-relaxed text-[#2f433d]">
                 <div className="mb-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-[#073F32]">
-                  Informasi Pembayaran / Rekening Transfer
+                  Rekening Pembayaran / Transfer
                 </div>
                 {bankLines.map((line, i) => (
-                  <div key={i} className="font-semibold">
+                  <div key={i} className="font-bold text-[#073F32]">
                     {line}
                   </div>
                 ))}
@@ -331,11 +331,11 @@ export default function InvoiceDocument({
       </div>
 
       {/* Signature & Footer */}
-      <div className="mt-8">
-        <div className="mb-7 flex items-end justify-between gap-4">
+      <div className="mt-6">
+        <div className="mb-5 flex items-end justify-between gap-4">
           <div className="w-[210px] text-center text-[11px] text-[#4f645e]">
             <div>Diterima / Disetujui Oleh,</div>
-            <div className="h-[54px]" />
+            <div className="h-[46px]" />
             <div className="border-t border-[#073F32]/25 pt-1.5 text-xs font-extrabold text-[#073F32]">
               {invoice.clientName}
             </div>
@@ -345,7 +345,7 @@ export default function InvoiceDocument({
           <div className="w-[230px] text-center text-[11px] text-[#2f433d]">
             <div>Pontianak, {formatTanggalIndonesia(invoice.issueDate)}</div>
             <div>Hormat Kami,</div>
-            <div className="flex h-[54px] items-center justify-center">
+            <div className="flex h-[46px] items-center justify-center">
               <span className="inline-flex items-center rounded-full border border-dashed border-[#073F32]/30 px-3 py-1 text-[9.5px] font-bold tracking-wider text-[#073F32]/60">
                 TUKANG PONTIANAK
               </span>
