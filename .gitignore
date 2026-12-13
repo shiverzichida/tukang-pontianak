@@ -43,4 +43,6 @@ next-env.d.ts
 # Runtime price store
 /data/material-prices.json
 /data/products.json
+/data/invoices.json
 /data/uploads/
+/invoices/

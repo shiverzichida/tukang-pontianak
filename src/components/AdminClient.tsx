@@ -19,7 +19,10 @@ import {
   Search,
   X,
   ExternalLink,
+  FileText,
 } from "lucide-react";
+import AdminInvoicesTab from "@/components/AdminInvoicesTab";
+import type { Invoice } from "@/lib/invoiceTypes";
 import {
   DEFAULT_MATERIAL_PRICES,
   MATERIAL_PRICE_META,
@@ -59,10 +62,16 @@ const EMPTY_FORM: ProductFormState = {
   variants: [],
 };
 
-export default function AdminClient() {
+type AdminTab = "products" | "simulator" | "invoices";
+
+export default function AdminClient({
+  initialTab = "products",
+}: {
+  initialTab?: AdminTab;
+}) {
   const [checking, setChecking] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [adminTab, setAdminTab] = useState<"products" | "simulator">("products");
+  const [adminTab, setAdminTab] = useState<AdminTab>(initialTab);
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -76,6 +85,7 @@ export default function AdminClient() {
 
   // Products CRUD state
   const [products, setProducts] = useState<MaterialProduct[]>([]);
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [prodSearch, setProdSearch] = useState("");
   const [prodNotice, setProdNotice] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
@@ -104,6 +114,20 @@ export default function AdminClient() {
       .catch(() => {})
       .finally(() => setChecking(false));
   }, []);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    let active = true;
+    fetch("/api/invoices", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((loaded) => {
+        if (active && Array.isArray(loaded)) setInvoices(loaded);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isAdmin]);
 
   const filteredProducts = useMemo(() => {
     const q = prodSearch.trim().toLowerCase();
@@ -146,6 +170,7 @@ export default function AdminClient() {
   const handleLogout = async () => {
     await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
     setIsAdmin(false);
+    setInvoices([]);
     setNotice("");
     setProdNotice("");
   };
@@ -412,8 +437,8 @@ export default function AdminClient() {
               Dashboard Admin TukangPontianak
             </h1>
             <p className="mt-1 text-sm text-[#073F32]/70">
-              Kelola katalog barang bangunan (`/material`) dan harga dasar
-              simulator 3D (`/simulator`).
+              Kelola katalog barang bangunan (`/material`), harga dasar
+              simulator 3D (`/simulator`), dan buat invoice PDF.
             </p>
           </div>
 
@@ -444,7 +469,7 @@ export default function AdminClient() {
         </div>
 
         {/* Admin Tabs */}
-        <div className="mx-auto flex max-w-6xl gap-2 px-4 pb-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pb-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setAdminTab("products")}
@@ -456,6 +481,18 @@ export default function AdminClient() {
           >
             <Package className="h-4 w-4" />
             Kelola Produk Material ({products.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdminTab("invoices")}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+              adminTab === "invoices"
+                ? "bg-[#073F32] text-white shadow-xs"
+                : "border border-[#073F32]/15 bg-[#F7F6F0] text-[#073F32]"
+            }`}
+          >
+            <FileText className="h-4 w-4" />
+            Kelola &amp; Buat Invoice ({invoices.length})
           </button>
           <button
             type="button"
@@ -472,7 +509,13 @@ export default function AdminClient() {
         </div>
       </section>
 
-      {adminTab === "products" ? (
+      {adminTab === "invoices" ? (
+        <AdminInvoicesTab
+          invoices={invoices}
+          setInvoices={setInvoices}
+          products={products}
+        />
+      ) : adminTab === "products" ? (
         <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-[#073F32]/10 bg-white p-5 shadow-xs sm:p-7">
             <div className="flex flex-col justify-between gap-4 border-b border-[#073F32]/10 pb-5 sm:flex-row sm:items-center">
