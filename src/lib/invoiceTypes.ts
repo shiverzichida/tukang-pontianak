@@ -131,6 +131,33 @@ export const DEFAULT_BANK_INFO =
 
 export const DEFAULT_INVOICES: Invoice[] = [
   {
+    id: "inv-ecosolusindo-002",
+    invoiceNumber: "INV/TP/2026/12/002",
+    issueDate: "2026-12-16",
+    status: "Belum Lunas",
+    clientName: "PT. SAINS TEKNIK ECOSOLUSINDO",
+    clientAddress:
+      "Jl. Raya Pondok Gede No. 17 RT.002/RW.002, Dukuh,\nKramat Jati - Jakarta Timur 13550",
+    projectCategory: "Galian Pondasi",
+    projectVolumeSummary: "16 Lubang Pondasi (1 Paket)",
+    items: [
+      {
+        id: "item-gali-pondasi-1",
+        title: "Paket Jasa Gali Lubang Pondasi",
+        description: "Pekerjaan galian tanah untuk 16 titik lubang pondasi",
+        qty: 1,
+        unit: "Paket",
+        unitPrice: 3000000,
+      },
+    ],
+    dpAmount: 0,
+    bankInfo: DEFAULT_BANK_INFO,
+    notes:
+      "Rincian di atas mencakup paket pekerjaan jasa galian untuk 16 titik lubang pondasi.\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
+    createdAt: "2026-12-16T15:59:58.000Z",
+    updatedAt: "2026-12-16T15:59:58.000Z",
+  },
+  {
     id: "inv-ecosolusindo-001",
     invoiceNumber: "INV/TP/2026/12/001",
     issueDate: "2026-12-13",
