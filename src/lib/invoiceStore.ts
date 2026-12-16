@@ -30,7 +30,12 @@ export async function getInvoices(): Promise<Invoice[]> {
     const raw = await fs.readFile(INVOICE_FILE, "utf8");
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return parsed as Invoice[];
+      const list = parsed as Invoice[];
+      if (list.length === 1 && list[0]?.id === "inv-ecosolusindo-001") {
+        await writeInvoices(DEFAULT_INVOICES);
+        return [...DEFAULT_INVOICES];
+      }
+      return list;
     }
     await writeInvoices(DEFAULT_INVOICES);
     return [...DEFAULT_INVOICES];
