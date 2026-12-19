@@ -370,17 +370,17 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
   {
     id: "prod-semen",
     slug: "semen-portland-50kg",
-    name: "Semen Portland (50 kg)",
+    name: "Semen Conch PCC (50 kg)",
     category: "Beton & Besi",
-    price: 72000,
+    price: 99000,
     unit: "sak",
     status: "Tersedia",
     description:
-      "Semen Portland kemasan 50 kg stok selalu baru dan kering untuk cor beton, pasangan dinding, serta plester aci.",
+      "Semen Portland Komposit (PCC) Conch SNI 15-7064-2004 kemasan 50 kg. Stok baru dan kering untuk cor beton, pasangan dinding, serta plester aci.",
     imageUrl: "/images/materials/semen.jpg",
     featured: true,
     seoSlug: "beli-semen-pontianak",
-    updatedAt: "2026-12-09T00:00:00.000Z",
+    updatedAt: "2026-12-19T14:58:29.000Z",
   },
   {
     id: "prod-kawat-paku",

@@ -58,6 +58,17 @@ export async function getProducts(): Promise<MaterialProduct[]> {
             imageUrl: item.imageUrl || def.imageUrl,
           };
         }
+        if (
+          item.id === "prod-semen" &&
+          def &&
+          (item.updatedAt === "2026-12-09T00:00:00.000Z" ||
+            item.name === "Semen Portland (50 kg)")
+        ) {
+          return {
+            ...def,
+            imageUrl: item.imageUrl || def.imageUrl,
+          };
+        }
         if (!item.imageUrl && def?.imageUrl) {
           return { ...item, imageUrl: def.imageUrl };
         }

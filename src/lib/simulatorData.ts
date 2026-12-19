@@ -108,7 +108,7 @@ export const DEFAULT_MATERIAL_PRICES: MaterialPrices = {
   cerucuk: 28000,
   batuSplit: 480000,
   pasir: 280000,
-  semen: 72000,
+  semen: 99000,
   besiUtama: 105000,
   besiBegel: 52000,
   kawatPaku: 26000,
@@ -159,10 +159,10 @@ export const MATERIAL_PRICE_META: MaterialPriceMeta[] = [
   },
   {
     key: "semen",
-    label: "Semen (50 kg)",
+    label: "Semen Conch (50 kg)",
     unit: "/ sak",
     group: "beton",
-    hint: "Semen Portland 50kg standar struktur",
+    hint: "Semen Conch PCC SNI 50kg standar struktur",
   },
   {
     key: "besiUtama",
