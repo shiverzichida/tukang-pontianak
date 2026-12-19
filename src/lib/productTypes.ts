@@ -303,17 +303,24 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
   {
     id: "prod-cerucuk",
     slug: "kayu-cerucuk-galam-belian",
-    name: "Kayu Cerucuk (Galam / Belian 4m)",
+    name: "Kayu Cerucuk Lokal",
     category: "Pondasi & Gambut",
-    price: 28000,
+    price: 7000,
     unit: "batang",
     status: "Tersedia",
     description:
-      "Tiang pancang kayu galam/belian panjang 4 meter untuk perkuatan pondasi cakar ayam di tanah gambut Pontianak & Kubu Raya.",
+      "Kayu cerucuk lokal untuk perkuatan pondasi cakar ayam di tanah gambut Pontianak & Kubu Raya. Tersedia ukuran 5/7, 8/10, 10/12, Jumbo, dan S. Jumbo A.",
     imageUrl: "/images/materials/kayu-cerucuk.jpg",
     featured: true,
     seoSlug: "jual-kayu-cerucuk-pontianak",
-    updatedAt: "2026-12-09T00:00:00.000Z",
+    variants: [
+      { id: "cerucuk-5-7", label: "5/7", spec: "Cerucuk Lokal 5/7", price: 7000 },
+      { id: "cerucuk-8-10", label: "8/10", spec: "Cerucuk Lokal 8/10", price: 8000 },
+      { id: "cerucuk-10-12", label: "10/12", spec: "Cerucuk Lokal 10/12", price: 10500 },
+      { id: "cerucuk-jumbo", label: "Jumbo", spec: "Cerucuk Lokal Jumbo", price: 14000 },
+      { id: "cerucuk-super-jumbo-a", label: "S. Jumbo A", spec: "Cerucuk Lokal S. Jumbo A", price: 18000 },
+    ],
+    updatedAt: "2026-12-19T14:50:49.000Z",
   },
   {
     id: "prod-tanah-timbun",

@@ -45,11 +45,19 @@ export async function getProducts(): Promise<MaterialProduct[]> {
     if (Array.isArray(parsed)) {
       const defaultMap = new Map(DEFAULT_PRODUCTS.map((d) => [d.id, d]));
       return (parsed as MaterialProduct[]).map((item) => {
-        if (!item.imageUrl) {
-          const def = defaultMap.get(item.id);
-          if (def?.imageUrl) {
-            return { ...item, imageUrl: def.imageUrl };
-          }
+        const def = defaultMap.get(item.id);
+        if (
+          item.id === "prod-cerucuk" &&
+          (!item.variants || item.variants.length === 0) &&
+          def?.variants
+        ) {
+          return {
+            ...def,
+            imageUrl: item.imageUrl || def.imageUrl,
+          };
+        }
+        if (!item.imageUrl && def?.imageUrl) {
+          return { ...item, imageUrl: def.imageUrl };
         }
         return item;
       });
