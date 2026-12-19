@@ -28,6 +28,9 @@ export const metadata: Metadata = {
     "kontraktor rumah pontianak",
     "pondasi cerucuk pontianak",
     "jasa tukang kubu raya",
+    "jual semen pontianak",
+    "semen conch pontianak",
+    "harga semen pontianak",
   ],
   alternates: {
     canonical: "/",

@@ -64,6 +64,28 @@ export default async function MaterialDetailPage({
     })),
   };
 
+  const productSchema = item.schemaPrice
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: item.name,
+        description: item.metaDesc,
+        image: item.imageUrl ? `${SITE_URL}${item.imageUrl}` : undefined,
+        offers: {
+          "@type": "Offer",
+          url: `${SITE_URL}/material/${item.slug}`,
+          priceCurrency: "IDR",
+          price: item.schemaPrice,
+          availability: "https://schema.org/InStock",
+          seller: {
+            "@type": "LocalBusiness",
+            name: BUSINESS_INFO.name,
+            telephone: BUSINESS_INFO.phoneIntl,
+          },
+        },
+      }
+    : null;
+
   return (
     <>
       <Navbar />
@@ -71,6 +93,12 @@ export default async function MaterialDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {productSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+        />
+      )}
 
       <main className="min-h-screen bg-[#F7F6F0] pb-16">
         <section className="border-b border-[#073F32]/10 bg-white">
@@ -103,6 +131,15 @@ export default async function MaterialDetailPage({
 
         <div className="mx-auto mt-8 grid max-w-5xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-7">
+            {item.imageUrl && (
+              <div className="overflow-hidden rounded-3xl border border-[#073F32]/10 bg-white p-4">
+                <img
+                  src={item.imageUrl}
+                  alt={item.name}
+                  className="mx-auto max-h-80 w-auto rounded-2xl object-contain"
+                />
+              </div>
+            )}
             <div className="rounded-3xl border border-[#073F32]/10 bg-white p-6">
               <h2 className="text-base font-extrabold text-[#073F32]">
                 Spesifikasi &amp; Keunggulan Material
