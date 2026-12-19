@@ -48,8 +48,10 @@ export async function getProducts(): Promise<MaterialProduct[]> {
         const def = defaultMap.get(item.id);
         if (
           item.id === "prod-cerucuk" &&
-          (!item.variants || item.variants.length === 0) &&
-          def?.variants
+          def?.variants &&
+          (!item.variants ||
+            item.variants.length === 0 ||
+            item.updatedAt === "2026-12-19T14:50:49.000Z")
         ) {
           return {
             ...def,

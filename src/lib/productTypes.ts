@@ -315,12 +315,12 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     seoSlug: "jual-kayu-cerucuk-pontianak",
     variants: [
       { id: "cerucuk-5-7", label: "5/7", spec: "Cerucuk Lokal 5/7", price: 7000 },
-      { id: "cerucuk-8-10", label: "8/10", spec: "Cerucuk Lokal 8/10", price: 8000 },
-      { id: "cerucuk-10-12", label: "10/12", spec: "Cerucuk Lokal 10/12", price: 10500 },
-      { id: "cerucuk-jumbo", label: "Jumbo", spec: "Cerucuk Lokal Jumbo", price: 14000 },
-      { id: "cerucuk-super-jumbo-a", label: "S. Jumbo A", spec: "Cerucuk Lokal S. Jumbo A", price: 18000 },
+      { id: "cerucuk-8-10", label: "8/10", spec: "Cerucuk Lokal 8/10", price: 8500 },
+      { id: "cerucuk-10-12", label: "10/12", spec: "Cerucuk Lokal 10/12", price: 11000 },
+      { id: "cerucuk-jumbo", label: "Jumbo", spec: "Cerucuk Lokal Jumbo", price: 15000 },
+      { id: "cerucuk-super-jumbo-a", label: "S. Jumbo A", spec: "Cerucuk Lokal S. Jumbo A", price: 19000 },
     ],
-    updatedAt: "2026-12-19T14:50:49.000Z",
+    updatedAt: "2026-12-19T14:53:42.000Z",
   },
   {
     id: "prod-tanah-timbun",
