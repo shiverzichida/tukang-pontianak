@@ -131,6 +131,32 @@ export const DEFAULT_BANK_INFO =
 
 export const DEFAULT_INVOICES: Invoice[] = [
   {
+    id: "inv-harapan-bunda-003",
+    invoiceNumber: "INV/TP/2026/12/003",
+    issueDate: "2026-12-23",
+    status: "Belum Lunas",
+    clientName: "TB. Harapan Bunda",
+    clientAddress: "Jalan Petani, Pontianak",
+    projectCategory: "Pengadaan Material Semen",
+    projectVolumeSummary: "50 Sak (50 kg)",
+    items: [
+      {
+        id: "item-semen-conch-1",
+        title: "Semen Conch PCC 50 kg",
+        description: "Semen Portland Komposit (PCC) Conch SNI kemasan 50 kg",
+        qty: 50,
+        unit: "Sak",
+        unitPrice: 98000,
+      },
+    ],
+    dpAmount: 0,
+    bankInfo: DEFAULT_BANK_INFO,
+    notes:
+      "Rincian di atas mencakup pengadaan 50 sak Semen Conch PCC kemasan 50 kg.\nKonfirmasi pembayaran & koordinasi pengiriman dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
+    createdAt: "2026-12-23T03:11:49.000Z",
+    updatedAt: "2026-12-23T03:11:49.000Z",
+  },
+  {
     id: "inv-ecosolusindo-002",
     invoiceNumber: "INV/TP/2026/12/002",
     issueDate: "2026-12-16",

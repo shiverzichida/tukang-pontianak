@@ -31,9 +31,16 @@ export async function getInvoices(): Promise<Invoice[]> {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
       const list = parsed as Invoice[];
-      if (list.length === 1 && list[0]?.id === "inv-ecosolusindo-001") {
-        await writeInvoices(DEFAULT_INVOICES);
-        return [...DEFAULT_INVOICES];
+      const ids = new Set(list.map((inv) => inv.id));
+      const onlyLegacySeed = list.every(
+        (inv) =>
+          inv.id === "inv-ecosolusindo-001" || inv.id === "inv-ecosolusindo-002"
+      );
+      if (onlyLegacySeed && !ids.has("inv-harapan-bunda-003")) {
+        const missing = DEFAULT_INVOICES.filter((def) => !ids.has(def.id));
+        const merged = [...missing, ...list];
+        await writeInvoices(merged);
+        return merged;
       }
       return list;
     }
