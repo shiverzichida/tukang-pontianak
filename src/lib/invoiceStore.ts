@@ -19,6 +19,7 @@ export {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const INVOICE_FILE = path.join(DATA_DIR, "invoices.json");
+const SEED_HB_005_MARKER = path.join(DATA_DIR, ".seeded-hb-005");
 
 async function writeInvoices(invoices: Invoice[]): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
@@ -32,15 +33,23 @@ export async function getInvoices(): Promise<Invoice[]> {
     if (Array.isArray(parsed)) {
       const list = parsed as Invoice[];
       const ids = new Set(list.map((inv) => inv.id));
-      const onlyLegacySeed = list.every(
-        (inv) =>
-          inv.id === "inv-ecosolusindo-001" || inv.id === "inv-ecosolusindo-002"
+      const hb005 = DEFAULT_INVOICES.find(
+        (def) => def.id === "inv-harapan-bunda-005"
       );
-      if (onlyLegacySeed && !ids.has("inv-harapan-bunda-003")) {
-        const missing = DEFAULT_INVOICES.filter((def) => !ids.has(def.id));
-        const merged = [...missing, ...list];
-        await writeInvoices(merged);
-        return merged;
+      if (hb005 && !ids.has(hb005.id)) {
+        let alreadySeeded = false;
+        try {
+          await fs.access(SEED_HB_005_MARKER);
+          alreadySeeded = true;
+        } catch {
+          alreadySeeded = false;
+        }
+        if (!alreadySeeded) {
+          const merged = [hb005, ...list];
+          await writeInvoices(merged);
+          await fs.writeFile(SEED_HB_005_MARKER, "1", "utf8");
+          return merged;
+        }
       }
       return list;
     }

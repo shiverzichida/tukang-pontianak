@@ -131,8 +131,8 @@ export const DEFAULT_BANK_INFO =
 
 export const DEFAULT_INVOICES: Invoice[] = [
   {
-    id: "inv-harapan-bunda-003",
-    invoiceNumber: "INV/TP/2026/12/003",
+    id: "inv-harapan-bunda-005",
+    invoiceNumber: "INV/TP/2026/12/005",
     issueDate: "2026-12-23",
     status: "Belum Lunas",
     clientName: "TB. Harapan Bunda",
