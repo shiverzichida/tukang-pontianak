@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   MapPin,
   Navigation,
@@ -20,9 +20,12 @@ const QTY_PRESETS = [10, 25, 50, 100];
 
 export default function SemenPreOrderForm({
   unitPrice = SEMEN_UNIT_PRICE,
+  fetchLivePrice = false,
 }: {
   unitPrice?: number;
+  fetchLivePrice?: boolean;
 }) {
+  const [liveUnitPrice, setLiveUnitPrice] = useState(unitPrice);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -36,15 +39,30 @@ export default function SemenPreOrderForm({
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!fetchLivePrice) return;
+    fetch("/api/products", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!Array.isArray(data)) return;
+        const semen = data.find((p) => p?.id === "prod-semen");
+        if (semen && typeof semen.price === "number" && semen.price > 0) {
+          setLiveUnitPrice(semen.price);
+        }
+      })
+      .catch(() => {});
+  }, [fetchLivePrice]);
+
+  const effectivePrice = fetchLivePrice ? liveUnitPrice : unitPrice;
   const safeQty = Math.max(1, Math.floor(Number(qty) || 1));
-  const totalEstimate = safeQty * unitPrice;
+  const totalEstimate = safeQty * effectivePrice;
 
   const formattedMessage = useMemo(() => {
     const lines = [
       "Halo TukangPontianak, saya ingin *PRE-ORDER Semen Conch PCC (50 kg)*:",
       "",
       `• Produk: Semen Conch PCC (50 kg)`,
-      `• Harga Satuan: ${formatRupiah(unitPrice)} / sak`,
+      `• Harga Satuan: ${formatRupiah(effectivePrice)} / sak`,
       `• Jumlah Pre-Order: ${safeQty.toLocaleString("id-ID")} sak`,
       `• Estimasi Total: ${formatRupiah(totalEstimate)} *(belum termasuk ongkir)*`,
       "",
@@ -62,7 +80,7 @@ export default function SemenPreOrderForm({
       "Mohon konfirmasi ketersediaan jadwal pengiriman & ongkir ke lokasi saya. Terima kasih."
     );
     return lines.join("\n");
-  }, [address, mapsLink, name, notes, phone, safeQty, totalEstimate, unitPrice]);
+  }, [address, effectivePrice, mapsLink, name, notes, phone, safeQty, totalEstimate]);
 
   const handleUseGps = () => {
     setLocError("");
@@ -114,7 +132,7 @@ export default function SemenPreOrderForm({
   return (
     <section
       id="preorder-semen"
-      className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-6 sm:px-6 lg:px-8"
+      className="mx-auto max-w-5xl scroll-mt-24 px-4 pt-6 sm:px-6 lg:px-8"
     >
       <div className="overflow-hidden rounded-3xl border-2 border-[#073F32]/15 bg-white shadow-sm">
         <div className="grid lg:grid-cols-12">
@@ -141,7 +159,7 @@ export default function SemenPreOrderForm({
                     Harga Pre-Order / Sak
                   </p>
                   <p className="text-2xl font-extrabold text-[#FF791C] sm:text-3xl">
-                    {formatRupiah(unitPrice)}
+                    {formatRupiah(effectivePrice)}
                   </p>
                   <p className="text-xs font-semibold text-white/80">
                     / sak (Berat bersih 50 kg • SNI)
@@ -167,7 +185,7 @@ export default function SemenPreOrderForm({
                 <div className="flex justify-between">
                   <span className="text-white/80">Harga Satuan</span>
                   <span className="font-bold tabular-nums">
-                    {formatRupiah(unitPrice)}
+                    {formatRupiah(effectivePrice)}
                   </span>
                 </div>
                 <div className="flex justify-between">
