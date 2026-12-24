@@ -108,7 +108,7 @@ export const DEFAULT_MATERIAL_PRICES: MaterialPrices = {
   cerucuk: 28000,
   batuSplit: 480000,
   pasir: 280000,
-  semen: 99000,
+  semen: 99500,
   besiUtama: 105000,
   besiBegel: 52000,
   kawatPaku: 26000,

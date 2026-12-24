@@ -22,6 +22,7 @@ import {
   type ProductVariant,
 } from "@/lib/productTypes";
 import { getWaLink } from "@/lib/data";
+import SemenPreOrderForm from "@/components/SemenPreOrderForm";
 
 interface CartItem {
   key: string;
@@ -145,8 +146,15 @@ export default function MaterialCatalogClient() {
     );
   }, [cart, cartTotalAmount]);
 
+  const semenProduct = useMemo(
+    () => products.find((p) => p.id === "prod-semen"),
+    [products]
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8">
+    <>
+      <SemenPreOrderForm unitPrice={semenProduct?.price ?? 99500} />
+      <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8">
       {/* Search, Filter & Sort Toolbar */}
       <div className="rounded-3xl border border-[#073F32]/10 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -342,7 +350,15 @@ export default function MaterialCatalogClient() {
                     Detail
                   </button>
 
-                  {inCart ? (
+                  {item.id === "prod-semen" ? (
+                    <a
+                      href="#preorder-semen"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white hover:bg-[#e56812]"
+                    >
+                      <Package className="h-3.5 w-3.5" />
+                      Form Pre-Order
+                    </a>
+                  ) : inCart ? (
                     <div className="flex flex-1 items-center justify-between rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-2">
                       <button
                         type="button"
@@ -650,5 +666,6 @@ export default function MaterialCatalogClient() {
         </div>
       )}
     </div>
+    </>
   );
 }

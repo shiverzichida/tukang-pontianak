@@ -110,14 +110,14 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     name: "Semen Conch PCC (50 kg)",
     unit: "sak",
     imageUrl: "/images/materials/semen.jpg",
-    schemaPrice: 99000,
+    schemaPrice: 99500,
     metaTitle:
-      "Jual Semen Pontianak & Harga Semen Conch 50kg (Rp 99.000/sak) | TukangPontianak",
+      "Jual Semen Pontianak & Harga Semen Conch 50kg (Rp 99.500/sak) | TukangPontianak",
     metaDesc:
-      "Jual & beli semen Conch PCC 50 kg SNI di Pontianak & Kubu Raya harga Rp 99.000 per sak. Stok kering siap antar untuk cor beton, plesteran, bangun rumah & ruko.",
+      "Jual & beli semen Conch PCC 50 kg SNI di Pontianak & Kubu Raya harga Rp 99.500 per sak. Stok kering siap antar untuk cor beton, plesteran, bangun rumah & ruko.",
     heroTitle: "Jual Semen Conch 50 kg di Pontianak — Ready Stok & Siap Antar",
     heroDesc:
-      "Cari tempat beli semen di Pontianak? Kami menyediakan Semen Portland Komposit (PCC) Conch SNI 15-7064-2004 kemasan 50 kg dengan harga Rp 99.000/sak. Stok selalu baru, kering, tidak mengeras, siap dikirim ke seluruh Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya.",
+      "Cari tempat beli semen di Pontianak? Kami menyediakan Semen Portland Komposit (PCC) Conch SNI 15-7064-2004 kemasan 50 kg dengan harga Rp 99.500/sak. Stok selalu baru, kering, tidak mengeras, siap dikirim ke seluruh Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya.",
     specs: [
       "Merek resmi Semen Conch PCC (Portland Composite Cement) standar SNI 15-7064-2004",
       "Berat bersih 50 kg/sak, kualitas internasional, kuat untuk cor struktur maupun plester aci",
@@ -130,7 +130,7 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     faqs: [
       {
         q: "Berapa harga semen 50 kg di Pontianak saat ini?",
-        a: "Harga acuan Semen Conch PCC kemasan 50 kg di TukangPontianak adalah Rp 99.000 per sak (belum termasuk ongkos kirim sesuai jarak). Hubungi WhatsApp kami untuk konfirmasi stok dan penawaran jumlah besar.",
+        a: "Harga acuan Semen Conch PCC kemasan 50 kg di TukangPontianak adalah Rp 99.500 per sak (belum termasuk ongkos kirim sesuai jarak). Hubungi WhatsApp kami untuk konfirmasi stok dan penawaran jumlah besar.",
       },
       {
         q: "Apakah bisa beli semen eceran maupun partai besar untuk proyek?",
@@ -156,12 +156,12 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     name: "Semen Conch PCC 50 kg SNI",
     unit: "sak",
     imageUrl: "/images/materials/semen.jpg",
-    schemaPrice: 99000,
+    schemaPrice: 99500,
     metaTitle:
       "Harga Semen Conch Pontianak 50kg Terbaru & Jual Ready Stok | TukangPontianak",
     metaDesc:
-      "Update harga Semen Conch PCC 50 kg SNI di Pontianak Rp 99.000/sak. Pesan semen Conch siap kirim ke Pontianak, Sungai Raya & Kubu Raya via WhatsApp.",
-    heroTitle: "Harga Semen Conch 50 kg Pontianak Terbaru — Rp 99.000/sak",
+      "Update harga Semen Conch PCC 50 kg SNI di Pontianak Rp 99.500/sak. Pesan semen Conch siap kirim ke Pontianak, Sungai Raya & Kubu Raya via WhatsApp.",
+    heroTitle: "Harga Semen Conch 50 kg Pontianak Terbaru — Rp 99.500/sak",
     heroDesc:
       "Dapatkan Semen Conch Portland Komposit (PCC) SNI 15-7064-2004 kemasan 50 kg langsung dari pemasok lokal Pontianak. Praktis pesan lewat WhatsApp tanpa repot antre, cocok untuk tukang, pemilik rumah, dan kontraktor di Kalbar.",
     specs: [
@@ -169,7 +169,7 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
       "Standar mutu: SNI 15-7064-2004 / LSPr-004-IDN",
       "Berat bersih: 50 kg per sak (plastik/kertas kraft tahan lembap)",
       "Daya rekat tinggi, adukan pulen, dan hasil permukaan halus untuk plester & aci",
-      "Harga acuan Rp 99.000/sak (tersedia harga khusus pengambilan banyak/proyek)",
+      "Harga acuan Rp 99.500/sak (tersedia harga khusus pengambilan banyak/proyek)",
     ],
     deliveryNote:
       "Tersedia pengantaran langsung ke lokasi proyek di wilayah Kota Pontianak, Sungai Raya, Kubu Raya, dan sekitarnya. Konfirmasi jadwal antar melalui WhatsApp 0896-1932-0345.",
