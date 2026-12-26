@@ -12,6 +12,8 @@ import {
   Search,
   X,
   PackagePlus,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import type { MaterialProduct } from "@/lib/productTypes";
 import {
@@ -95,6 +97,8 @@ export default function AdminInvoicesTab({
   const [statusFilter, setStatusFilter] = useState<"Semua" | InvoiceStatus>(
     "Semua"
   );
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [notice, setNotice] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -155,6 +159,28 @@ export default function AdminInvoicesTab({
       );
     });
   }, [invoices, search, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredInvoices.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+  const paginatedInvoices = useMemo(
+    () => filteredInvoices.slice(startIndex, startIndex + pageSize),
+    [filteredInvoices, startIndex, pageSize]
+  );
+
+  const pageNumbers = useMemo(() => {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const items: Array<number | "ellipsis"> = [1];
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    if (start > 2) items.push("ellipsis");
+    for (let i = start; i <= end; i += 1) items.push(i);
+    if (end < totalPages - 1) items.push("ellipsis");
+    items.push(totalPages);
+    return items;
+  }, [totalPages, currentPage]);
 
   const stats = useMemo(() => {
     let totalAmount = 0;
@@ -294,6 +320,7 @@ export default function AdminInvoicesTab({
           setNotice(`Invoice ${saved.invoiceNumber} berhasil diperbarui ✓`);
         } else {
           setInvoices((prev) => [saved, ...prev]);
+          setPage(1);
           setNotice(`Invoice ${saved.invoiceNumber} berhasil disimpan ✓`);
         }
         setModalOpen(false);
@@ -368,7 +395,10 @@ export default function AdminInvoicesTab({
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
                 placeholder="Cari no. invoice, klien, item..."
                 className="min-h-[44px] w-full rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] pl-10 pr-3.5 text-sm font-semibold text-[#073F32] focus:border-[#073F32] focus:outline-none"
               />
@@ -379,7 +409,10 @@ export default function AdminInvoicesTab({
                 <button
                   key={st}
                   type="button"
-                  onClick={() => setStatusFilter(st)}
+                  onClick={() => {
+                    setStatusFilter(st);
+                    setPage(1);
+                  }}
                   className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                     statusFilter === st
                       ? "bg-[#073F32] text-white"
@@ -422,8 +455,9 @@ export default function AdminInvoicesTab({
             </p>
           </div>
         ) : (
+          <>
           <div className="mt-5 space-y-3.5">
-            {filteredInvoices.map((inv) => {
+            {paginatedInvoices.map((inv) => {
               const subtotal = calcInvoiceSubtotal(inv.items);
               const dp = Math.max(0, Number(inv.dpAmount) || 0);
               const remaining = Math.max(0, subtotal - dp);
@@ -525,6 +559,98 @@ export default function AdminInvoicesTab({
               );
             })}
           </div>
+
+          {/* Pagination */}
+          <div className="mt-5 flex flex-col gap-3 border-t border-[#073F32]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#073F32]/75">
+              <span>
+                Menampilkan{" "}
+                <strong className="text-[#073F32]">
+                  {startIndex + 1}–
+                  {Math.min(startIndex + pageSize, filteredInvoices.length)}
+                </strong>{" "}
+                dari{" "}
+                <strong className="text-[#073F32]">
+                  {filteredInvoices.length}
+                </strong>{" "}
+                invoice
+              </span>
+              <label className="inline-flex items-center gap-1.5">
+                <span>Per halaman:</span>
+                <select
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(Number(e.target.value));
+                    setPage(1);
+                  }}
+                  className="min-h-[36px] rounded-lg border border-[#073F32]/20 bg-[#F7F6F0] px-2 text-xs font-bold text-[#073F32] focus:border-[#073F32] focus:outline-none"
+                >
+                  {[5, 10, 20, 50].map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            {totalPages > 1 && (
+              <nav
+                aria-label="Navigasi halaman invoice"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, Math.min(p, totalPages) - 1))}
+                  disabled={currentPage <= 1}
+                  aria-label="Halaman sebelumnya"
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-[#073F32]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#073F32] hover:bg-[#F7F6F0] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Sebelumnya</span>
+                </button>
+
+                {pageNumbers.map((item, idx) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`ellipsis-${idx}`}
+                      className="px-1.5 text-xs font-bold text-[#073F32]/45"
+                    >
+                      &hellip;
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setPage(item)}
+                      aria-current={item === currentPage ? "page" : undefined}
+                      className={`inline-flex h-[38px] min-w-[38px] items-center justify-center rounded-xl px-2.5 text-xs font-bold transition ${
+                        item === currentPage
+                          ? "bg-[#073F32] text-white"
+                          : "border border-[#073F32]/15 bg-[#F7F6F0] text-[#073F32] hover:bg-[#073F32]/10"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPage((p) => Math.min(totalPages, Math.min(p, totalPages) + 1))
+                  }
+                  disabled={currentPage >= totalPages}
+                  aria-label="Halaman berikutnya"
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-[#073F32]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#073F32] hover:bg-[#F7F6F0] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <span className="hidden sm:inline">Berikutnya</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </nav>
+            )}
+          </div>
+          </>
         )}
       </div>
 
