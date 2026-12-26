@@ -131,10 +131,86 @@ export const DEFAULT_BANK_INFO =
 
 export const DEFAULT_INVOICES: Invoice[] = [
   {
+    id: "inv-74d45b64",
+    invoiceNumber: "INV/TP/2026/12/007",
+    issueDate: "2026-12-24",
+    status: "Belum Lunas",
+    clientName: "PT. SAINS TEKNIK ECOSOLUSINDO",
+    clientAddress:
+      "Jl. Raya Pondok Gede No. 17 RT.002/RW.002, Dukuh,\nKramat Jati - Jakarta Timur 13550",
+    projectCategory: "Pekerjaan Konstruksi & Material",
+    items: [
+      {
+        id: "item-1798086965996-zii8",
+        title: "Jasa Pancang Cerucuk",
+        description: "Pancang 200 batang",
+        qty: 1,
+        unit: "Paket",
+        unitPrice: 5200000,
+      },
+    ],
+    dpAmount: 0,
+    bankInfo: DEFAULT_BANK_INFO,
+    notes:
+      "Konfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
+    createdAt: "2026-12-24T04:36:46.628Z",
+    updatedAt: "2026-12-24T04:36:46.628Z",
+  },
+  {
+    id: "inv-8e0fe71f",
+    invoiceNumber: "INV/TP/2026/12/006",
+    issueDate: "2026-12-23",
+    status: "Lunas",
+    clientName: "RHEINA AMALIA",
+    clientAddress: "QHULA QHULA TANRAY",
+    projectCategory: "Pekerjaan Konstruksi & Material",
+    items: [
+      {
+        id: "item-1798036408013-v7n2",
+        title: "TANAH MERAH",
+        description: "",
+        qty: 4,
+        unit: "PICK UP",
+        unitPrice: 375000,
+      },
+    ],
+    dpAmount: 0,
+    bankInfo: DEFAULT_BANK_INFO,
+    notes:
+      "Konfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
+    createdAt: "2026-12-23T14:34:11.098Z",
+    updatedAt: "2026-12-23T14:34:11.098Z",
+  },
+  {
+    id: "inv-386e055a",
+    invoiceNumber: "INV/TP/2026/12/005",
+    issueDate: "2026-12-23",
+    status: "Lunas",
+    clientName: "TB HARAPAN DOA BUNDA",
+    clientAddress: "JALAN PETANI TOKO BANGUNAN",
+    projectCategory: "SEMEN",
+    items: [
+      {
+        id: "item-1798036290125-3v2d",
+        title: "SEMEN CONCH 50 KG",
+        description: "",
+        qty: 150,
+        unit: "SAK",
+        unitPrice: 98000,
+      },
+    ],
+    dpAmount: 0,
+    bankInfo: DEFAULT_BANK_INFO,
+    notes:
+      "Konfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
+    createdAt: "2026-12-23T14:32:28.043Z",
+    updatedAt: "2026-12-23T14:32:28.043Z",
+  },
+  {
     id: "inv-cfbd8317",
     invoiceNumber: "INV/TP/2026/12/004",
     issueDate: "2026-12-22",
-    status: "Belum Lunas",
+    status: "Lunas",
     clientName: "Wildan Habibie",
     clientAddress: "TB Kelantan dan Kalimas",
     projectCategory: "Material Bangunan",
@@ -144,7 +220,7 @@ export const DEFAULT_INVOICES: Invoice[] = [
         id: "item-semen-conch-1",
         title: "Semen Conch",
         description: "Semen Conch (harga Rp 99.000/sak)",
-        qty: 75,
+        qty: 65,
         unit: "Sak",
         unitPrice: 99000,
       },
@@ -152,7 +228,7 @@ export const DEFAULT_INVOICES: Invoice[] = [
         id: "item-semen-conch-2",
         title: "Semen Conch",
         description: "Semen Conch (harga Rp 98.000/sak)",
-        qty: 75,
+        qty: 85,
         unit: "Sak",
         unitPrice: 98000,
       },
@@ -162,13 +238,13 @@ export const DEFAULT_INVOICES: Invoice[] = [
     notes:
       "Rincian di atas mencakup total 150 sak Semen Conch (75 sak x Rp 99.000 dan 75 sak x Rp 98.000).\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
     createdAt: "2026-12-22T11:44:35.352Z",
-    updatedAt: "2026-12-22T11:45:38.962Z",
+    updatedAt: "2026-12-23T14:32:52.800Z",
   },
   {
     id: "inv-d76f8369",
     invoiceNumber: "INV/TP/2026/12/003",
     issueDate: "2026-12-22",
-    status: "Belum Lunas",
+    status: "Lunas",
     clientName: "Desika",
     clientAddress: "Komplek Taman Qhula Qhala, Parit Mayor, Tanjung Raya 2",
     clientPhone: "08550570107",
@@ -197,13 +273,13 @@ export const DEFAULT_INVOICES: Invoice[] = [
     notes:
       "Rincian di atas mencakup pengadaan 1 pick up pasir dan 1 pick up tanah.\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
     createdAt: "2026-12-22T06:04:14.024Z",
-    updatedAt: "2026-12-22T06:06:22.673Z",
+    updatedAt: "2026-12-23T14:33:00.502Z",
   },
   {
     id: "inv-ecosolusindo-002",
     invoiceNumber: "INV/TP/2026/12/002",
     issueDate: "2026-12-16",
-    status: "Belum Lunas",
+    status: "Lunas",
     clientName: "PT. SAINS TEKNIK ECOSOLUSINDO",
     clientAddress:
       "Jl. Raya Pondok Gede No. 17 RT.002/RW.002, Dukuh,\nKramat Jati - Jakarta Timur 13550",
@@ -224,27 +300,19 @@ export const DEFAULT_INVOICES: Invoice[] = [
     notes:
       "Rincian di atas mencakup paket pekerjaan jasa galian untuk 16 titik lubang pondasi.\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
     createdAt: "2026-12-16T15:59:58.000Z",
-    updatedAt: "2026-12-16T15:59:58.000Z",
+    updatedAt: "2026-12-23T14:33:06.224Z",
   },
   {
     id: "inv-ecosolusindo-001",
     invoiceNumber: "INV/TP/2026/12/001",
     issueDate: "2026-12-13",
-    status: "Belum Lunas",
+    status: "Lunas",
     clientName: "PT. SAINS TEKNIK ECOSOLUSINDO",
     clientAddress:
       "Jl. Raya Pondok Gede No. 17 RT.002/RW.002, Dukuh,\nKramat Jati - Jakarta Timur 13550",
     projectCategory: "Pancang & Material Cerucuk",
     projectVolumeSummary: "256 Batang (Panjang 4 m)",
     items: [
-      {
-        id: "item-pancang-1",
-        title: "Jasa Pancang Cerucuk",
-        description: "1 paket (256 batang, panjang 4 meter)",
-        qty: 1,
-        unit: "Paket",
-        unitPrice: 5600000,
-      },
       {
         id: "item-cerucuk-2",
         title: "Cerucuk Jumbo 4 Meter",
@@ -259,6 +327,6 @@ export const DEFAULT_INVOICES: Invoice[] = [
     notes:
       "Rincian di atas mencakup jasa pemancangan (1 paket / 256 batang) serta pengadaan 256 batang kayu cerucuk jumbo panjang 4 meter.\nKonfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
     createdAt: "2026-12-13T13:36:47.000Z",
-    updatedAt: "2026-12-13T13:36:47.000Z",
+    updatedAt: "2026-12-24T04:35:30.447Z",
   },
 ];
