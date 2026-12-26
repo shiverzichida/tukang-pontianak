@@ -46,6 +46,7 @@ interface InvoiceFormState {
   projectVolumeSummary: string;
   items: InvoiceItem[];
   dpAmount: number;
+  profitAmount: number;
   bankInfo: string;
   notes: string;
 }
@@ -82,6 +83,7 @@ function buildEmptyForm(existing: Invoice[]): InvoiceFormState {
     projectVolumeSummary: "",
     items: [createEmptyItem()],
     dpAmount: 0,
+    profitAmount: 0,
     bankInfo: DEFAULT_BANK_INFO,
     notes:
       "Konfirmasi pembayaran & koordinasi teknis lapangan dapat melalui WhatsApp resmi TukangPontianak di 0896-1932-0345.",
@@ -184,16 +186,21 @@ export default function AdminInvoicesTab({
 
   const stats = useMemo(() => {
     let totalAmount = 0;
+    let totalProfit = 0;
     let unpaidCount = 0;
     let paidCount = 0;
     for (const inv of invoices) {
       totalAmount += calcInvoiceSubtotal(inv.items);
+      totalProfit += Math.max(0, Number(inv.profitAmount) || 0);
       if (inv.status === "Lunas") paidCount += 1;
       else unpaidCount += 1;
     }
     return {
       count: invoices.length,
       totalAmount,
+      totalProfit,
+      marginPct:
+        totalAmount > 0 ? Math.round((totalProfit / totalAmount) * 1000) / 10 : 0,
       unpaidCount,
       paidCount,
     };
@@ -233,6 +240,7 @@ export default function AdminInvoicesTab({
           ? inv.items.map((it) => ({ ...it }))
           : [createEmptyItem()],
       dpAmount: inv.dpAmount || 0,
+      profitAmount: inv.profitAmount || 0,
       bankInfo: inv.bankInfo || "",
       notes: inv.notes || "",
     });
@@ -257,6 +265,7 @@ export default function AdminInvoicesTab({
         id: `dup-${Date.now()}-${i}`,
       })),
       dpAmount: 0,
+      profitAmount: 0,
       bankInfo: inv.bankInfo || "",
       notes: inv.notes || "",
     });
@@ -355,7 +364,7 @@ export default function AdminInvoicesTab({
   return (
     <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6 lg:px-8">
       {/* Stats */}
-      <div className="mb-5 grid gap-3 sm:grid-cols-3">
+      <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#073F32]/10 bg-white p-4 shadow-xs">
           <div className="text-xs font-bold text-[#073F32]/65">
             Total Invoice Tersimpan
@@ -374,9 +383,22 @@ export default function AdminInvoicesTab({
         </div>
         <div className="rounded-2xl border border-[#073F32]/10 bg-white p-4 shadow-xs">
           <div className="text-xs font-bold text-[#073F32]/65">
+            Total Profit (Internal)
+          </div>
+          <div className="mt-1 text-2xl font-extrabold text-[#16A34A] tabular-nums">
+            {formatRupiahInvoice(stats.totalProfit)}
+          </div>
+          {stats.totalProfit > 0 && (
+            <div className="mt-0.5 text-[11px] font-semibold text-[#073F32]/60">
+              Margin ~{stats.marginPct.toLocaleString("id-ID")}% dari total tagihan
+            </div>
+          )}
+        </div>
+        <div className="rounded-2xl border border-[#073F32]/10 bg-white p-4 shadow-xs">
+          <div className="text-xs font-bold text-[#073F32]/65">
             Status Pembayaran
           </div>
-          <div className="mt-1 flex items-center gap-3 text-sm font-extrabold">
+          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm font-extrabold">
             <span className="text-[#FF791C]">
               {stats.unpaidCount} Proses / Belum Lunas
             </span>
@@ -517,6 +539,11 @@ export default function AdminInvoicesTab({
                         <div className="text-[11px] font-semibold text-[#073F32]/75">
                           DP {formatRupiahInvoice(dp)} &bull; Sisa{" "}
                           <strong>{formatRupiahInvoice(remaining)}</strong>
+                        </div>
+                      )}
+                      {(inv.profitAmount || 0) > 0 && (
+                        <div className="mt-1 inline-flex items-center rounded-md bg-[#16A34A]/10 px-2 py-0.5 text-[11px] font-bold text-[#15803D] tabular-nums">
+                          Profit: {formatRupiahInvoice(inv.profitAmount || 0)}
                         </div>
                       )}
                     </div>
@@ -1071,6 +1098,24 @@ export default function AdminInvoicesTab({
                     />
                   </div>
                   <div>
+                    <label className="mb-1 block text-xs font-bold text-[#15803D]">
+                      Profit Bersih (Rp, internal &mdash; tidak tampil di PDF)
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={(form.profitAmount || 0).toLocaleString("id-ID")}
+                      onChange={(e) => {
+                        const raw = e.target.value.replace(/\D/g, "");
+                        setForm((prev) => ({
+                          ...prev,
+                          profitAmount: raw ? Number(raw) : 0,
+                        }));
+                      }}
+                      className="min-h-[42px] w-full rounded-xl border border-[#16A34A]/30 bg-[#16A34A]/5 px-3 text-sm font-extrabold text-[#15803D] tabular-nums focus:border-[#16A34A] focus:outline-none"
+                    />
+                  </div>
+                  <div>
                     <label className="mb-1 block text-xs font-bold text-[#073F32]">
                       Info Rekening Transfer (Opsional)
                     </label>
@@ -1118,6 +1163,17 @@ export default function AdminInvoicesTab({
                         <span>Dikurangi DP</span>
                         <span className="font-bold tabular-nums text-[#FF791C]">
                           - {formatRupiahInvoice(form.dpAmount)}
+                        </span>
+                      </div>
+                    )}
+                    {form.profitAmount > 0 && (
+                      <div className="flex justify-between text-xs text-[#15803D]">
+                        <span>Profit Internal</span>
+                        <span className="font-bold tabular-nums">
+                          {formatRupiahInvoice(form.profitAmount)}
+                          {formSubtotal > 0
+                            ? ` (${((form.profitAmount / formSubtotal) * 100).toFixed(1)}%)`
+                            : ""}
                         </span>
                       </div>
                     )}

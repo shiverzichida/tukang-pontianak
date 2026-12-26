@@ -57,6 +57,7 @@ export interface InvoiceInput {
   projectVolumeSummary?: string;
   items: InvoiceItem[];
   dpAmount?: number;
+  profitAmount?: number;
   bankInfo?: string;
   notes?: string;
 }
@@ -100,6 +101,7 @@ export async function createInvoice(input: InvoiceInput): Promise<Invoice> {
     projectVolumeSummary: input.projectVolumeSummary?.trim() || undefined,
     items: sanitizeItems(input.items),
     dpAmount: Math.max(0, Math.round(Number(input.dpAmount) || 0)),
+    profitAmount: Math.max(0, Math.round(Number(input.profitAmount) || 0)),
     bankInfo: input.bankInfo?.trim() || undefined,
     notes: input.notes?.trim() || undefined,
     createdAt: now,
@@ -164,6 +166,10 @@ export async function updateInvoice(
       input.dpAmount !== undefined
         ? Math.max(0, Math.round(Number(input.dpAmount) || 0))
         : existing.dpAmount,
+    profitAmount:
+      input.profitAmount !== undefined
+        ? Math.max(0, Math.round(Number(input.profitAmount) || 0))
+        : existing.profitAmount,
     bankInfo:
       input.bankInfo !== undefined
         ? input.bankInfo.trim() || undefined

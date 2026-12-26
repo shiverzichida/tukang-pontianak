@@ -57,6 +57,7 @@ export async function POST(request: Request) {
       projectVolumeSummary: body.projectVolumeSummary,
       items: body.items,
       dpAmount: body.dpAmount,
+      profitAmount: body.profitAmount,
       bankInfo: body.bankInfo,
       notes: body.notes,
     });

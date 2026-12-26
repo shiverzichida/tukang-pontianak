@@ -23,6 +23,7 @@ export interface Invoice {
   projectVolumeSummary?: string;
   items: InvoiceItem[];
   dpAmount?: number;
+  profitAmount?: number;
   bankInfo?: string;
   notes?: string;
   createdAt: string;
