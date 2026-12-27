@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Printer, MessageCircle, Eye } from "lucide-react";
 import InvoiceDocument from "@/components/InvoiceDocument";
@@ -14,6 +14,31 @@ import {
 
 export default function InvoicePrintClient({ invoice }: { invoice: Invoice }) {
   const [showStatus, setShowStatus] = useState(false);
+
+  const pdfFileName = useMemo(() => {
+    const safeNumber = (invoice.invoiceNumber || "INVOICE")
+      .replace(/[\\/:*?"<>|]+/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+    const safeClient = (invoice.clientName || "")
+      .replace(/[\\/:*?"<>|]+/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+    return safeClient ? `${safeNumber} - ${safeClient}` : safeNumber;
+  }, [invoice.clientName, invoice.invoiceNumber]);
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = pdfFileName;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [pdfFileName]);
+
+  const handlePrint = () => {
+    document.title = pdfFileName;
+    window.print();
+  };
 
   const subtotal = calcInvoiceSubtotal(invoice.items);
   const dpAmount = Math.max(0, Number(invoice.dpAmount) || 0);
@@ -84,7 +109,7 @@ export default function InvoicePrintClient({ invoice }: { invoice: Invoice }) {
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrint}
               className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#e56812]"
             >
               <Printer className="h-4 w-4" />

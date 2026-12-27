@@ -314,13 +314,13 @@ export default function InvoiceDocument({
               </div>
             )}
 
-            <div className="mt-2 flex items-center justify-between rounded-[10px] border-b-4 border-b-[#FF791C] bg-[#073F32] px-4 py-3 text-white print:mt-1.5 print:px-3.5 print:py-2.5">
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border-b-4 border-b-[#FF791C] bg-[#073F32] px-4 py-3 text-white print:mt-1.5 print:px-3.5 print:py-2.5">
               <span className="text-[10.5px] font-bold uppercase tracking-wider text-white/90">
                 {dpAmount > 0 && dpAmount < subtotal
                   ? "Sisa Tagihan"
                   : "Total Tagihan"}
               </span>
-              <span className="text-lg font-extrabold tabular-nums text-white">
+              <span className="whitespace-nowrap text-lg font-extrabold tabular-nums text-white print:text-base">
                 {formatRupiahInvoice(finalTotal)}
               </span>
             </div>
