@@ -2,6 +2,7 @@ export type ProductCategory =
   | "Pondasi & Gambut"
   | "Beton & Besi"
   | "Dinding & Atap"
+  | "Kanopi & Pagar"
   | "Finishing & Cat"
   | "Lainnya";
 
@@ -34,6 +35,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "Pondasi & Gambut",
   "Beton & Besi",
   "Dinding & Atap",
+  "Kanopi & Pagar",
   "Finishing & Cat",
   "Lainnya",
 ];
@@ -438,5 +440,47 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     imageUrl: "/images/materials/baja-ringan.jpg",
     featured: false,
     updatedAt: "2026-12-09T00:00:00.000Z",
+  },
+  {
+    id: "prod-kanopi-cordoba",
+    slug: "kanopi-cordoba",
+    name: "Kanopi Cordoba",
+    category: "Kanopi & Pagar",
+    price: 425000,
+    unit: "m²",
+    status: "Tersedia",
+    description:
+      "Kanopi model Cordoba rangka besi hollow hitam kokoh dengan lis talang bertingkat rapi dan pipa pembuangan air. Melayani survei ukur & pasang di Pontianak & Kubu Raya.",
+    imageUrl: "/images/materials/kanopi-cordoba.jpg",
+    featured: true,
+    updatedAt: "2026-12-28T07:21:55.000Z",
+  },
+  {
+    id: "prod-kanopi-cremona",
+    slug: "kanopi-cremona",
+    name: "Kanopi Cremona",
+    category: "Kanopi & Pagar",
+    price: 375000,
+    unit: "m²",
+    status: "Tersedia",
+    description:
+      "Kanopi model Cremona rangka truss besi hollow motif segitiga/zig-zag yang kuat dan minimalis. Cocok untuk carport & teras rumah di Pontianak & Kubu Raya.",
+    imageUrl: "/images/materials/kanopi-cremona.jpg",
+    featured: true,
+    updatedAt: "2026-12-28T07:21:55.000Z",
+  },
+  {
+    id: "prod-pagar-minimalis-modern",
+    slug: "pagar-minimalis-modern",
+    name: "Pagar Minimalis Modern",
+    category: "Kanopi & Pagar",
+    price: 725000,
+    unit: "m",
+    status: "Tersedia",
+    description:
+      "Pagar besi geser (sliding) minimalis modern kombinasi expanded metal dan panel bawah doff hitam elegan, lengkap dengan pintu akses dan rel.",
+    imageUrl: "/images/materials/pagar-minimalis-modern.jpg",
+    featured: true,
+    updatedAt: "2026-12-28T07:21:55.000Z",
   },
 ];

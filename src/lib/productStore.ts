@@ -44,7 +44,7 @@ export async function getProducts(): Promise<MaterialProduct[]> {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
       const defaultMap = new Map(DEFAULT_PRODUCTS.map((d) => [d.id, d]));
-      return (parsed as MaterialProduct[]).map((item) => {
+      const mapped = (parsed as MaterialProduct[]).map((item) => {
         const def = defaultMap.get(item.id);
         if (
           item.id === "prod-cerucuk" &&
@@ -75,6 +75,16 @@ export async function getProducts(): Promise<MaterialProduct[]> {
         }
         return item;
       });
+      const existingIds = new Set(mapped.map((p) => p.id));
+      const newCategoryItems = DEFAULT_PRODUCTS.filter(
+        (d) => d.category === "Kanopi & Pagar" && !existingIds.has(d.id)
+      );
+      if (newCategoryItems.length > 0) {
+        const merged = [...mapped, ...newCategoryItems];
+        await writeProducts(merged);
+        return merged;
+      }
+      return mapped;
     }
     return [...DEFAULT_PRODUCTS];
   } catch {
