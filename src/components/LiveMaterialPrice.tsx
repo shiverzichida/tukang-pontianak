@@ -61,11 +61,13 @@ export default function LiveMaterialPrice({
 
   const mainPrice = priceKey
     ? prices[priceKey]
-    : (productPrice ?? staticPrice ?? 0);
+    : (productPrice ?? staticPrice ?? null);
   const secondaryPrice = secondaryPriceKey ? prices[secondaryPriceKey] : null;
 
   const waHref = getWaLink(
-    `Halo TukangPontianak, saya ingin memesan / cek stok "${materialName}" (acuan harga di web: ${formatRupiah(mainPrice)} / ${unit}). Lokasi pengiriman di Pontianak.`
+    mainPrice !== null && mainPrice > 0
+      ? `Halo TukangPontianak, saya ingin memesan / cek stok "${materialName}" (acuan harga di web: ${formatRupiah(mainPrice)} / ${unit}). Lokasi pengiriman di Pontianak.`
+      : `Halo TukangPontianak, saya ingin menanyakan stok dan harga terbaru "${materialName}" (${unit}). Lokasi pengiriman di Pontianak.`
   );
 
   return (
@@ -74,10 +76,20 @@ export default function LiveMaterialPrice({
         Estimasi Harga Satuan Pontianak
       </p>
       <div className="mt-2 flex flex-wrap items-baseline gap-2">
-        <span className="text-3xl font-extrabold text-[#073F32]">
-          {formatRupiah(mainPrice)}
-        </span>
-        <span className="text-sm font-bold text-[#073F32]/65">/ {unit}</span>
+        {mainPrice !== null && mainPrice > 0 ? (
+          <>
+            <span className="text-3xl font-extrabold text-[#073F32]">
+              {formatRupiah(mainPrice)}
+            </span>
+            <span className="text-sm font-bold text-[#073F32]/65">
+              / {unit}
+            </span>
+          </>
+        ) : (
+          <span className="text-2xl font-extrabold text-[#073F32]">
+            Cek Harga via WA
+          </span>
+        )}
       </div>
 
       {secondaryPrice !== null && secondaryLabel && secondaryUnit && (

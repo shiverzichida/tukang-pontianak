@@ -200,6 +200,42 @@ export default async function AreaSeoPage({
 
             <div className="rounded-3xl border border-[#073F32]/10 bg-white p-6">
               <h2 className="text-sm font-extrabold text-[#073F32]">
+                Beli &amp; Pre-Order Semen di {area.name}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#073F32]/75">
+                Tersedia pengiriman Semen Conch PCC 50 kg (Rp 101.000/sak),
+                Semen Rajawali &amp; Semen Tiga Roda ke wilayah {area.name}.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link
+                  href="/preorder-semen"
+                  className="rounded-xl bg-[#FF791C] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#e56812]"
+                >
+                  Pre-Order Semen
+                </Link>
+                <Link
+                  href="/material/harga-semen-conch-pontianak"
+                  className="rounded-xl bg-[#F7F6F0] px-3 py-1.5 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
+                >
+                  Conch
+                </Link>
+                <Link
+                  href="/material/harga-semen-rajawali-pontianak"
+                  className="rounded-xl bg-[#F7F6F0] px-3 py-1.5 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
+                >
+                  Rajawali
+                </Link>
+                <Link
+                  href="/material/harga-semen-tiga-roda-pontianak"
+                  className="rounded-xl bg-[#F7F6F0] px-3 py-1.5 text-xs font-bold text-[#073F32] hover:bg-[#073F32] hover:text-white"
+                >
+                  Tiga Roda
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-[#073F32]/10 bg-white p-6">
+              <h2 className="text-sm font-extrabold text-[#073F32]">
                 Cakupan Area Kalbar Lainnya
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">

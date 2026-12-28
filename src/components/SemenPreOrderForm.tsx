@@ -15,7 +15,7 @@ import {
 import { formatRupiah } from "@/lib/simulatorData";
 import { getWaLink } from "@/lib/data";
 
-const SEMEN_UNIT_PRICE = 99500;
+const SEMEN_UNIT_PRICE = 101000;
 const QTY_PRESETS = [10, 25, 50, 100];
 
 export default function SemenPreOrderForm({

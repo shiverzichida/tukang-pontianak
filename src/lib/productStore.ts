@@ -63,6 +63,7 @@ export async function getProducts(): Promise<MaterialProduct[]> {
           def &&
           (item.updatedAt === "2026-12-09T00:00:00.000Z" ||
             item.updatedAt === "2026-12-19T14:58:29.000Z" ||
+            item.updatedAt === "2026-12-24T05:38:29.000Z" ||
             item.name === "Semen Portland (50 kg)")
         ) {
           return {

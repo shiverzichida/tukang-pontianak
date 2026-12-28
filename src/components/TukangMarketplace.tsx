@@ -761,6 +761,74 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
         </div>
       </section>
 
+      {/* SEMEN PONTIANAK AUTHORITY BANNER */}
+      <section className="mx-auto mb-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-[#073F32]/15 bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div>
+              <span className="inline-flex items-center rounded-full bg-[#FFF7F0] px-3 py-1 text-xs font-bold text-[#FF791C]">
+                Pengiriman Pontianak &amp; Kubu Raya
+              </span>
+              <h2 className="mt-2 text-xl font-extrabold text-[#073F32] sm:text-2xl">
+                Jual &amp; Pre-Order Semen Pontianak (Conch, Rajawali &amp; Tiga
+                Roda)
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-[#073F32]/75">
+                Melayani eceran maupun partai proyek &amp; toko bangunan.{" "}
+                <strong>Semen Conch PCC 50 kg (Rp 101.000/sak)</strong>, serta
+                info stok harian Semen Rajawali dan Semen Tiga Roda.
+              </p>
+            </div>
+            <Link
+              href="/preorder-semen"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF791C] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#e56812]"
+            >
+              Pre-Order Semen Conch
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              href="/material/harga-semen-conch-pontianak"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Semen Conch 50 kg
+            </Link>
+            <Link
+              href="/material/harga-semen-rajawali-pontianak"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Semen Rajawali Pontianak
+            </Link>
+            <Link
+              href="/material/harga-semen-tiga-roda-pontianak"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Semen Tiga Roda Pontianak
+            </Link>
+            <Link
+              href="/material/harga-semen-pontianak-2027"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Harga Semen 2027
+            </Link>
+            <Link
+              href="/material/supplier-semen-conch-pontianak"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Supplier Proyek / TB
+            </Link>
+            <Link
+              href="/material/hitung-kebutuhan-semen-cor-dan-rumah"
+              className="rounded-xl bg-[#F7F6F0] px-3.5 py-2 text-xs font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Cara Hitung Sak Semen
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* BANNER DAFTAR MITRA */}
       <section
         id="daftar-mitra"

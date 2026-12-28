@@ -374,7 +374,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     slug: "semen-portland-50kg",
     name: "Semen Conch PCC (50 kg)",
     category: "Beton & Besi",
-    price: 99500,
+    price: 101000,
     unit: "sak",
     status: "Pre-Order",
     description:
@@ -382,7 +382,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
     imageUrl: "/images/materials/semen.jpg",
     featured: true,
     seoSlug: "beli-semen-pontianak",
-    updatedAt: "2026-12-24T05:38:29.000Z",
+    updatedAt: "2026-12-28T07:42:56.000Z",
   },
   {
     id: "prod-kawat-paku",

@@ -111,14 +111,14 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     name: "Semen Conch PCC (50 kg)",
     unit: "sak",
     imageUrl: "/images/materials/semen.jpg",
-    schemaPrice: 99500,
+    schemaPrice: 101000,
     metaTitle:
-      "Jual Semen Pontianak & Harga Semen Conch 50kg (Rp 99.500/sak) | TukangPontianak",
+      "Jual Semen Pontianak & Harga Semen Conch 50kg (Rp 101.000/sak) | TukangPontianak",
     metaDesc:
-      "Jual & beli semen Conch PCC 50 kg SNI di Pontianak & Kubu Raya harga Rp 99.500 per sak. Stok kering siap antar untuk cor beton, plesteran, bangun rumah & ruko.",
+      "Jual & beli semen Conch PCC 50 kg SNI di Pontianak & Kubu Raya harga Rp 101.000 per sak. Stok kering siap antar untuk cor beton, plesteran, bangun rumah & ruko.",
     heroTitle: "Jual Semen Conch 50 kg di Pontianak — Ready Stok & Siap Antar",
     heroDesc:
-      "Cari tempat beli semen di Pontianak? Kami menyediakan Semen Portland Komposit (PCC) Conch SNI 15-7064-2004 kemasan 50 kg dengan harga Rp 99.500/sak. Stok selalu baru, kering, tidak mengeras, siap dikirim ke seluruh Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya.",
+      "Cari tempat beli semen di Pontianak? Kami menyediakan Semen Portland Komposit (PCC) Conch SNI 15-7064-2004 kemasan 50 kg dengan harga Rp 101.000/sak. Stok selalu baru, kering, tidak mengeras, siap dikirim ke seluruh Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya.",
     specs: [
       "Merek resmi Semen Conch PCC (Portland Composite Cement) standar SNI 15-7064-2004",
       "Berat bersih 50 kg/sak, kualitas internasional, kuat untuk cor struktur maupun plester aci",
@@ -131,7 +131,7 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     faqs: [
       {
         q: "Berapa harga semen 50 kg di Pontianak saat ini?",
-        a: "Harga acuan Semen Conch PCC kemasan 50 kg di TukangPontianak adalah Rp 99.500 per sak (belum termasuk ongkos kirim sesuai jarak). Hubungi WhatsApp kami untuk konfirmasi stok dan penawaran jumlah besar.",
+        a: "Harga acuan Semen Conch PCC kemasan 50 kg di TukangPontianak adalah Rp 101.000 per sak (belum termasuk ongkos kirim sesuai jarak). Hubungi WhatsApp kami untuk konfirmasi stok dan penawaran jumlah besar.",
       },
       {
         q: "Apakah bisa beli semen eceran maupun partai besar untuk proyek?",
@@ -157,12 +157,12 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
     name: "Semen Conch PCC 50 kg SNI",
     unit: "sak",
     imageUrl: "/images/materials/semen.jpg",
-    schemaPrice: 99500,
+    schemaPrice: 101000,
     metaTitle:
       "Harga Semen Conch Pontianak 50kg Terbaru & Jual Ready Stok | TukangPontianak",
     metaDesc:
-      "Update harga Semen Conch PCC 50 kg SNI di Pontianak Rp 99.500/sak. Pesan semen Conch siap kirim ke Pontianak, Sungai Raya & Kubu Raya via WhatsApp.",
-    heroTitle: "Harga Semen Conch 50 kg Pontianak Terbaru — Rp 99.500/sak",
+      "Update harga Semen Conch PCC 50 kg SNI di Pontianak Rp 101.000/sak. Pesan semen Conch siap kirim ke Pontianak, Sungai Raya & Kubu Raya via WhatsApp.",
+    heroTitle: "Harga Semen Conch 50 kg Pontianak Terbaru — Rp 101.000/sak",
     heroDesc:
       "Dapatkan Semen Conch Portland Komposit (PCC) SNI 15-7064-2004 kemasan 50 kg langsung dari pemasok lokal Pontianak. Praktis pesan lewat WhatsApp tanpa repot antre, cocok untuk tukang, pemilik rumah, dan kontraktor di Kalbar.",
     specs: [
@@ -170,7 +170,7 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
       "Standar mutu: SNI 15-7064-2004 / LSPr-004-IDN",
       "Berat bersih: 50 kg per sak (plastik/kertas kraft tahan lembap)",
       "Daya rekat tinggi, adukan pulen, dan hasil permukaan halus untuk plester & aci",
-      "Harga acuan Rp 99.500/sak (tersedia harga khusus pengambilan banyak/proyek)",
+      "Harga acuan Rp 101.000/sak (tersedia harga khusus pengambilan banyak/proyek)",
     ],
     deliveryNote:
       "Tersedia pengantaran langsung ke lokasi proyek di wilayah Kota Pontianak, Sungai Raya, Kubu Raya, dan sekitarnya. Konfirmasi jadwal antar melalui WhatsApp 0896-1932-0345.",
@@ -397,6 +397,185 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
       {
         q: "Apakah melayani juga pembuatan kanopi agar serasi dengan pagar?",
         a: "Ya, kami juga menyediakan Kanopi Cordoba (Rp 425.000/m²) dan Kanopi Cremona (Rp 375.000/m²) dengan warna hitam doff senada.",
+      },
+    ],
+  },
+  {
+    slug: "harga-semen-rajawali-pontianak",
+    name: "Semen Rajawali Pontianak",
+    unit: "sak",
+    metaTitle:
+      "Jual Semen Rajawali Pontianak & Info Harga Terbaru | TukangPontianak",
+    metaDesc:
+      "Cari Semen Rajawali di Pontianak & Kubu Raya? Cek stok dan harga terbaru Semen Rajawali via WhatsApp. Siap antar eceran maupun proyek bareng Conch & Tiga Roda.",
+    heroTitle: "Jual Semen Rajawali di Pontianak — Cek Stok & Harga Terbaru",
+    heroDesc:
+      "Melayani pemesanan Semen Rajawali untuk pekerjaan cor beton, pasangan bata/batako, plesteran, dan acian di seluruh wilayah Pontianak, Sungai Raya, dan Kubu Raya. Tersedia juga alternatif Semen Conch PCC (Rp 101.000/sak) dan Semen Tiga Roda.",
+    specs: [
+      "Melayani pembelian eceran renovasi maupun partai besar untuk proyek/toko bangunan",
+      "Stok selalu diseleksi kering dan layak pakai (tidak mengeras/menggumpal)",
+      "Bisa cek perbandingan stok & harga langsung antara Semen Rajawali, Conch, dan Tiga Roda via WA",
+      "Pengiriman bisa digabung dengan pasir cor, batu split, batako, besi beton & cerucuk",
+    ],
+    deliveryNote:
+      "Pengantaran mencakup seluruh kecamatan di Kota Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya. Hubungi WA 0896-1932-0345 untuk cek harga & ketersediaan Semen Rajawali hari ini.",
+    faqs: [
+      {
+        q: "Berapa harga Semen Rajawali per sak di Pontianak saat ini?",
+        a: "Harga Semen Rajawali dapat berubah mengikuti pasokan distributor di Kalbar. Silakan klik tombol WhatsApp kami untuk mendapatkan harga terbaru dan ketersediaan stok hari ini.",
+      },
+      {
+        q: "Apakah bisa pesan Semen Rajawali dalam jumlah banyak untuk proyek atau toko bangunan?",
+        a: "Bisa. Kami melayani pemesanan 50 sak, 100 sak, hingga partai proyek lengkap dengan invoice resmi TukangPontianak.",
+      },
+      {
+        q: "Kalau stok Semen Rajawali sedang terbatas, apakah ada merek pengganti ready?",
+        a: "Ya, kami juga menyediakan Semen Conch PCC 50 kg (Rp 101.000/sak) serta Semen Tiga Roda — silakan konfirmasi stok tercepat via WhatsApp.",
+      },
+    ],
+  },
+  {
+    slug: "harga-semen-tiga-roda-pontianak",
+    name: "Semen Tiga Roda Pontianak",
+    unit: "sak",
+    metaTitle:
+      "Jual Semen Tiga Roda Pontianak & Info Harga Terbaru | TukangPontianak",
+    metaDesc:
+      "Cari tempat beli Semen Tiga Roda di Pontianak & Kubu Raya? Cek stok dan harga terbaru Semen Tiga Roda via WhatsApp. Melayani pengiriman eceran & proyek.",
+    heroTitle: "Jual Semen Tiga Roda di Pontianak — Cek Stok & Harga Terbaru",
+    heroDesc:
+      "TukangPontianak membantu pengadaan Semen Tiga Roda untuk kebutuhan struktur beton rumah, ruko, plesteran, dan renovasi di Pontianak & Kubu Raya. Hubungi WA untuk update stok dan harga harian terbaru.",
+    specs: [
+      "Merek terpercaya Semen Tiga Roda untuk pekerjaan struktur, pasangan dinding, dan acian",
+      "Melayani order rumah tinggal, renovasi, kontraktor, dan toko bangunan (TB)",
+      "Bisa konfirmasi cepat ketersediaan stok bersama opsi Semen Conch & Semen Rajawali",
+      "Mendukung pengiriman satu jalan dengan pasir, batu split, batako, dan besi beton SNI",
+    ],
+    deliveryNote:
+      "Siap antar ke Pontianak Kota, Selatan, Tenggara, Timur, Barat, Utara, Sungai Raya, Sungai Kakap, dan area Kubu Raya. Chat WA 0896-1932-0345 untuk update harga hari ini.",
+    faqs: [
+      {
+        q: "Berapa harga Semen Tiga Roda di Pontianak hari ini?",
+        a: "Harga Semen Tiga Roda mengikuti ketersediaan dan ongkos distribusi ke Pontianak/Kalbar. Klik tombol WhatsApp untuk cek harga final dan jadwal pengiriman tercepat.",
+      },
+      {
+        q: "Apakah bisa dibandingkan dengan harga Semen Conch PCC 50 kg?",
+        a: "Bisa. Sebagai pembanding cepat, harga acuan Semen Conch PCC 50 kg saat ini Rp 101.000/sak. Kami bantu pilihkan opsi terbaik sesuai kebutuhan dan ketersediaan stok proyek Anda.",
+      },
+      {
+        q: "Apakah tersedia invoice resmi untuk pembelian proyek perusahaan?",
+        a: "Ya, kami menyediakan invoice resmi PDF TukangPontianak untuk setiap pemesanan proyek maupun toko bangunan.",
+      },
+    ],
+  },
+  {
+    slug: "harga-semen-pontianak-2027",
+    priceKey: "semen",
+    name: "Update Harga Semen Pontianak 2027",
+    unit: "sak",
+    imageUrl: "/images/materials/semen.jpg",
+    schemaPrice: 101000,
+    metaTitle:
+      "Harga Semen Pontianak 2027 Terbaru (Conch, Rajawali, Tiga Roda) | TukangPontianak",
+    metaDesc:
+      "Update harga semen 50 kg di Pontianak & Kubu Raya 2027: Semen Conch PCC Rp 101.000/sak, info stok Semen Rajawali & Semen Tiga Roda. Pesan mudah via WA.",
+    heroTitle: "Update Harga Semen Pontianak 2027 — Conch, Rajawali & Tiga Roda",
+    heroDesc:
+      "Memantau perkembangan harga semen di Kota Pontianak dan Kalbar memasuki 2027? Di halaman ini Anda bisa mengecek harga acuan Semen Conch PCC 50 kg (Rp 101.000/sak) serta menanyakan ketersediaan Semen Rajawali dan Semen Tiga Roda.",
+    specs: [
+      "Semen Conch PCC (50 kg SNI 15-7064-2004): harga acuan Rp 101.000 / sak",
+      "Semen Rajawali & Semen Tiga Roda: update stok & harga harian via WhatsApp",
+      "Tersedia halaman khusus Pre-Order Semen Conch agar antrean pengiriman terjadwal rapi",
+      "Mendukung pengiriman eceran hingga ratusan sak ke seluruh Pontianak & Kubu Raya",
+    ],
+    deliveryNote:
+      "Harga semen di Pontianak dipengaruhi suplai distributor dan ongkos angkutan. Konfirmasi harga final & jadwal kirim ke lokasi proyek Anda via WA 0896-1932-0345.",
+    faqs: [
+      {
+        q: "Berapa harga 1 sak semen di Pontianak 2027?",
+        a: "Saat ini harga acuan Semen Conch PCC 50 kg adalah Rp 101.000 per sak. Untuk Semen Rajawali dan Semen Tiga Roda, silakan cek harga harian melalui WhatsApp.",
+      },
+      {
+        q: "Bagaimana cara mengamankan stok semen untuk proyek awal 2027?",
+        a: "Anda bisa mengisi form Pre-Order khusus di tukangpontianak.biz.id/preorder-semen lengkap dengan jumlah sak, alamat, dan titik Google Maps agar tim kami menjadwalkan kuota dan pengiriman.",
+      },
+      {
+        q: "Merek semen apa saja yang tersedia lewat TukangPontianak?",
+        a: "Kami melayani pengadaan Semen Conch PCC 50 kg, serta membantu cek stok Semen Rajawali dan Semen Tiga Roda untuk area Pontianak & Kubu Raya.",
+      },
+    ],
+  },
+  {
+    slug: "supplier-semen-conch-pontianak",
+    priceKey: "semen",
+    name: "Supplier Semen Proyek Pontianak",
+    unit: "sak",
+    imageUrl: "/images/materials/semen.jpg",
+    schemaPrice: 101000,
+    metaTitle:
+      "Supplier Semen Conch, Rajawali & Tiga Roda Pontianak (Proyek & TB) | TukangPontianak",
+    metaDesc:
+      "Supplier semen untuk toko bangunan (TB), kontraktor & proyek di Pontianak & Kubu Raya. Melayani Semen Conch, Rajawali, Tiga Roda 50–150+ sak lengkap invoice resmi.",
+    heroTitle: "Supplier Semen Proyek & Toko Bangunan di Pontianak & Kalbar",
+    heroDesc:
+      "Butuh pasokan semen rutin untuk proyek rumah, ruko, perusahaan, atau toko bangunan di Pontianak & Kubu Raya? TukangPontianak melayani pembelian 50 sak, 100 sak, 150+ sak untuk Semen Conch PCC (Rp 101.000/sak), Rajawali, dan Tiga Roda lengkap dengan invoice resmi.",
+    specs: [
+      "Khusus kebutuhan partai proyek, kontraktor, developer, dan toko bangunan (TB)",
+      "Pilihan merek: Semen Conch PCC 50 kg (Rp 101.000/sak), Semen Rajawali & Tiga Roda",
+      "Dilengkapi invoice PDF resmi TukangPontianak untuk administrasi perusahaan/proyek",
+      "Penjadwalan kirim langsung ke titik lokasi Google Maps (Pontianak & Kubu Raya)",
+    ],
+    deliveryNote:
+      "Untuk pemesanan 50 sak ke atas atau kebutuhan rutin mingguan, hubungi WA 0896-1932-0345 atau isi langsung form di /preorder-semen.",
+    faqs: [
+      {
+        q: "Berapa minimal order untuk pengiriman proyek / toko bangunan?",
+        a: "Kami melayani baik order eceran maupun partai besar (50, 100, hingga 150+ sak). Ongkos kirim disesuaikan jarak dan akses kendaraan bongkar.",
+      },
+      {
+        q: "Apakah setiap pembelian semen partai besar mendapatkan invoice resmi?",
+        a: "Ya, setiap transaksi proyek maupun toko bangunan bisa kami terbitkan invoice PDF resmi TukangPontianak.",
+      },
+      {
+        q: "Apakah bisa menggabung pemesanan semen dengan besi beton dan cerucuk?",
+        a: "Sangat bisa. Kami juga menyuplai besi beton SNI (polos & ulir), kayu cerucuk lokal, pasir cor, dan batu split.",
+      },
+    ],
+  },
+  {
+    slug: "hitung-kebutuhan-semen-cor-dan-rumah",
+    priceKey: "semen",
+    name: "Panduan Hitung Kebutuhan Semen",
+    unit: "sak",
+    imageUrl: "/images/materials/semen.jpg",
+    schemaPrice: 101000,
+    metaTitle:
+      "Cara Hitung Kebutuhan Semen Cor & Bangun Rumah (Tipe 36/45/60) | TukangPontianak",
+    metaDesc:
+      "Panduan praktis menghitung kebutuhan sak semen per m³ cor beton, plesteran dinding, dan bangun rumah tipe 36/45/60 di Pontianak lengkap harga terbaru.",
+    heroTitle: "Cara Hitung Kebutuhan Semen Cor & Bangun Rumah di Pontianak",
+    heroDesc:
+      "Bingung butuh berapa sak semen untuk mengecor sloof, dak, atau bangun rumah? Gunakan panduan praktis ini lalu hitung otomatis memakai Simulator 3D TukangPontianak.",
+    specs: [
+      "Cor beton standar (campuran 1:2:3): sekitar 7 – 7,5 sak semen (50 kg) per 1 m³ beton",
+      "Pasangan dinding batako/hebel & plesteran: sekitar 0,9 – 1,1 sak per m² luas bangunan (estimasi kasar)",
+      "Gunakan Semen Conch PCC (Rp 101.000/sak), Semen Rajawali, atau Semen Tiga Roda sesuai kebutuhan proyek",
+      "Tersedia Simulator 3D & RAB gratis di /simulator untuk hitung otomatis seluruh material",
+    ],
+    deliveryNote:
+      "Setelah jumlah sak terhitung, Anda bisa langsung pre-order via /preorder-semen atau konsultasi gratis lewat WA 0896-1932-0345.",
+    faqs: [
+      {
+        q: "1 m³ cor beton butuh berapa sak semen 50 kg?",
+        a: "Untuk mutu beton campuran standar 1:2:3 biasanya membutuhkan sekitar 7 sampai 7,5 sak semen kemasan 50 kg, ditambah sekitar 0,55 m³ pasir cor dan 0,8 m³ batu split.",
+      },
+      {
+        q: "Berapa estimasi sak semen untuk rumah tipe 36 atau 45?",
+        a: "Jumlahnya sangat tergantung jenis pondasi tanah gambut, ketebalan sloof/kolom, dan tinggi dinding. Masukkan ukuran tanah & rumah Anda di /simulator untuk mendapat estimasi otomatis lebih akurat.",
+      },
+      {
+        q: "Di mana saya bisa langsung memesan semen sesuai hasil hitungan?",
+        a: "Anda bisa langsung mengisi jumlah sak, alamat, dan share lokasi Google Maps di halaman /preorder-semen.",
       },
     ],
   },

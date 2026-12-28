@@ -7,15 +7,15 @@ import { BUSINESS_INFO, SITE_URL } from "@/lib/seoData";
 
 export const metadata: Metadata = {
   title:
-    "Pre-Order Semen Conch PCC 50 kg Pontianak (Rp 99.500/sak) | TukangPontianak",
+    "Pre-Order Semen Conch PCC 50 kg Pontianak (Rp 101.000/sak) | TukangPontianak",
   description:
-    "Form Pre-Order khusus Semen Conch PCC (50 kg) SNI di Pontianak & Kubu Raya harga Rp 99.500 per sak. Pilih jumlah sak, isi alamat & share lokasi Google Maps langsung ke WhatsApp.",
+    "Form Pre-Order khusus Semen Conch PCC (50 kg) SNI di Pontianak & Kubu Raya harga Rp 101.000 per sak. Pilih jumlah sak, isi alamat & share lokasi Google Maps langsung ke WhatsApp.",
   alternates: {
     canonical: `${SITE_URL}/preorder-semen`,
   },
   openGraph: {
     title:
-      "Pre-Order Semen Conch PCC 50 kg Pontianak — Rp 99.500/sak | TukangPontianak",
+      "Pre-Order Semen Conch PCC 50 kg Pontianak — Rp 101.000/sak | TukangPontianak",
     description:
       "Pesan Pre-Order Semen Conch PCC 50 kg SNI Pontianak dengan mudah. Isi jumlah sak, alamat lengkap & share lokasi Google Maps langsung kirim ke WhatsApp.",
     url: `${SITE_URL}/preorder-semen`,
