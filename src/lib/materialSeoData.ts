@@ -2,7 +2,8 @@ import type { MaterialPrices } from "@/lib/simulatorData";
 
 export interface MaterialSeoItem {
   slug: string;
-  priceKey: keyof MaterialPrices;
+  priceKey?: keyof MaterialPrices;
+  productId?: string;
   secondaryPriceKey?: keyof MaterialPrices;
   secondaryLabel?: string;
   secondaryUnit?: string;
@@ -270,6 +271,132 @@ export const SEO_MATERIALS: MaterialSeoItem[] = [
       {
         q: "Kenapa batako atau hebel lebih disarankan di tanah gambut Pontianak?",
         a: "Karena bobotnya jauh lebih ringan dibanding bata merah pejal sehingga tidak membebani pondasi cerucuk di atas tanah gambut.",
+      },
+    ],
+  },
+  {
+    slug: "kanopi-cordoba-pontianak",
+    productId: "prod-kanopi-cordoba",
+    name: "Kanopi Cordoba",
+    unit: "m²",
+    imageUrl: "/images/materials/kanopi-cordoba.jpg",
+    schemaPrice: 425000,
+    metaTitle:
+      "Harga Kanopi Cordoba Pontianak (Rp 425.000/m²) & Jasa Pasang | TukangPontianak",
+    metaDesc:
+      "Jasa pembuatan & pasang Kanopi Cordoba di Pontianak & Kubu Raya harga Rp 425.000/m². Rangka besi hollow hitam kokoh, lis talang bertingkat rapi, survei ukur gratis.",
+    heroTitle: "Kanopi Cordoba Pontianak — Rp 425.000/m² Rapi & Kokoh",
+    heroDesc:
+      "Cari kanopi carport modern yang rapi dan tahan cuaca Pontianak? Kanopi Cordoba menggunakan rangka besi hollow hitam berkualitas dengan lis talang bertingkat serta pipa pembuangan air yang tersambung rapi.",
+    specs: [
+      "Harga transparan Rp 425.000 per m² (melayani survei & ukur langsung di lokasi)",
+      "Model Cordoba dengan lis talang depan bertingkat elegan & tampilan modern",
+      "Rangka besi hollow hitam kokoh dengan finishing cat anti karat",
+      "Dilengkapi pipa pembuangan air hujan rapi di sisi tiang",
+      "Cocok untuk carport rumah minimalis, perumahan cluster, maupun teras ruko",
+    ],
+    deliveryNote:
+      "Melayani survei, pengukuran, fabrikasi, dan pemasangan Kanopi Cordoba di seluruh Kota Pontianak, Sungai Raya, Sungai Kakap, dan Kubu Raya. Hubungi WA 0896-1932-0345.",
+    faqs: [
+      {
+        q: "Berapa harga Kanopi Cordoba per meter persegi di Pontianak?",
+        a: "Harga acuan Kanopi Cordoba di TukangPontianak adalah Rp 425.000 per m². Total biaya dihitung dari luas (panjang × lebar) setelah pengukuran di lokasi.",
+      },
+      {
+        q: "Berapa lama pengerjaan dan pemasangan Kanopi Cordoba?",
+        a: "Rata-rata proses fabrikasi dan pemasangan memakan waktu 3–7 hari kerja tergantung luas carport dan antrean jadwal bengkel las.",
+      },
+      {
+        q: "Apakah bisa survei dan ukur lokasi dulu di area Pontianak & Kubu Raya?",
+        a: "Bisa. Kirim alamat atau share lokasi Google Maps melalui WhatsApp 0896-1932-0345 agar tim kami menjadwalkan survei ukur lokasi.",
+      },
+      {
+        q: "Apa beda Kanopi Cordoba dengan Kanopi Cremona?",
+        a: "Kanopi Cordoba tampil lebih modern dengan lis talang depan bertingkat dan sistem pipa pembuangan air tertutup rapi (Rp 425.000/m²), sedangkan Kanopi Cremona menonjolkan rangka truss motif segitiga/zig-zag yang ekonomis dan kokoh (Rp 375.000/m²).",
+      },
+    ],
+  },
+  {
+    slug: "kanopi-cremona-pontianak",
+    productId: "prod-kanopi-cremona",
+    name: "Kanopi Cremona",
+    unit: "m²",
+    imageUrl: "/images/materials/kanopi-cremona.jpg",
+    schemaPrice: 375000,
+    metaTitle:
+      "Harga Kanopi Cremona Pontianak (Rp 375.000/m²) & Jasa Pasang | TukangPontianak",
+    metaDesc:
+      "Jasa buat & pasang Kanopi Cremona di Pontianak & Kubu Raya harga Rp 375.000/m². Rangka truss besi hollow motif zig-zag kuat, rapi, dan ekonomis untuk carport rumah.",
+    heroTitle: "Kanopi Cremona Pontianak — Rp 375.000/m² Kuat & Ekonomis",
+    heroDesc:
+      "Kanopi Cremona pilihan tepat bagi pemilik rumah di Pontianak yang menginginkan rangka kokoh dengan desain truss segitiga/zig-zag yang tegas, awet, dan ramah anggaran.",
+    specs: [
+      "Harga acuan Rp 375.000 per m² (dihitung berdasarkan luas panjang × lebar)",
+      "Konstruksi rangka truss model Cremona yang kuat menahan beban & angin",
+      "Finishing las rapi dan cat hitam anti karat tahan cuaca hujan Pontianak",
+      "Ideal untuk carport rumah subsidi, rumah minimalis, teras samping, dan garasi",
+      "Dikerjakan oleh tim bengkel las lokal berpengalaman di Pontianak",
+    ],
+    deliveryNote:
+      "Siap survei dan pemasangan Kanopi Cremona di Pontianak Kota, Selatan, Tenggara, Timur, Barat, Utara, Sungai Raya, dan Kubu Raya. Konsultasi via WA 0896-1932-0345.",
+    faqs: [
+      {
+        q: "Berapa harga Kanopi Cremona di Pontianak?",
+        a: "Harga acuan Kanopi Cremona di TukangPontianak adalah Rp 375.000 per m². Hubungi WhatsApp kami dengan perkiraan ukuran carport untuk estimasi biaya cepat.",
+      },
+      {
+        q: "Apakah Kanopi Cremona tahan karat untuk cuaca lembap Pontianak?",
+        a: "Ya. Rangka besi hollow dicat dengan lapisan anti karat dan sambungan las dirapikan agar awet menghadapi panas dan hujan deras khas Pontianak.",
+      },
+      {
+        q: "Berapa contoh biaya untuk carport ukuran 4m × 5m?",
+        a: "Dengan luas 20 m², estimasi Kanopi Cremona adalah sekitar Rp 7.500.000 (20 × Rp 375.000). Nilai final dipastikan setelah survei ukur lapangan.",
+      },
+      {
+        q: "Apakah bisa pesan sepaket dengan pagar minimalis?",
+        a: "Bisa. Banyak klien kami memesan paket Kanopi Cremona sekaligus Pagar Minimalis Modern agar tampilan fasad rumah serasi.",
+      },
+    ],
+  },
+  {
+    slug: "pagar-minimalis-pontianak",
+    productId: "prod-pagar-minimalis-modern",
+    name: "Pagar Minimalis Modern",
+    unit: "m",
+    imageUrl: "/images/materials/pagar-minimalis-modern.jpg",
+    schemaPrice: 725000,
+    metaTitle:
+      "Harga Pagar Minimalis Modern Pontianak (Rp 725.000/m) | TukangPontianak",
+    metaDesc:
+      "Jasa pembuatan pagar besi minimalis modern di Pontianak & Kubu Raya harga Rp 725.000/m. Model geser/sliding kombinasi expanded metal & plat doff hitam elegan.",
+    heroTitle: "Pagar Minimalis Modern Pontianak — Rp 725.000/m Rapi & Elegan",
+    heroDesc:
+      "Tingkatkan keamanan dan tampilan depan rumah Anda dengan Pagar Minimalis Modern kombinasi expanded metal (wiremesh wajik) dan panel plat hitam doff. Tersedia model pintu geser/sliding lengkap dengan rel dan pintu akses.",
+    specs: [
+      "Harga acuan Rp 725.000 per meter (m) sesuai ukuran panjang pagar",
+      "Desain modern hitam doff kombinasi expanded metal atas & panel solid bawah",
+      "Tersedia opsi pintu dorong/sliding + pintu akses samping + roda & rel",
+      "Las penuh rapi, halus, dan dilapisi cat anti karat berkualitas",
+      "Cocok untuk rumah minimalis modern, cluster, maupun ruko di Pontianak & Kubu Raya",
+    ],
+    deliveryNote:
+      "Melayani pengukuran, pembuatan di bengkel las, dan pemasangan pagar di seluruh Kota Pontianak, Sungai Raya, dan Kubu Raya. Hubungi WA 0896-1932-0345.",
+    faqs: [
+      {
+        q: "Berapa harga Pagar Minimalis Modern di Pontianak?",
+        a: "Harga acuan Pagar Minimalis Modern adalah Rp 725.000 per meter. Kirim perkiraan panjang dan tinggi pagar via WhatsApp untuk estimasi cepat.",
+      },
+      {
+        q: "Apakah bisa custom ukuran pintu akses dan arah geser pagar?",
+        a: "Bisa. Arah sliding (kiri/kanan), lebar pintu akses orang, hingga motif panel bisa disesuaikan dengan kondisi lahan depan rumah Anda.",
+      },
+      {
+        q: "Berapa lama waktu pengerjaan pagar minimalis?",
+        a: "Rata-rata 4–7 hari kerja sejak pengukuran lokasi dan kesepakatan desain serta DP.",
+      },
+      {
+        q: "Apakah melayani juga pembuatan kanopi agar serasi dengan pagar?",
+        a: "Ya, kami juga menyediakan Kanopi Cordoba (Rp 425.000/m²) dan Kanopi Cremona (Rp 375.000/m²) dengan warna hitam doff senada.",
       },
     ],
   },

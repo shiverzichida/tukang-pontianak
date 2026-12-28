@@ -31,6 +31,11 @@ export const metadata: Metadata = {
     "jual semen pontianak",
     "semen conch pontianak",
     "harga semen pontianak",
+    "kanopi cordoba pontianak",
+    "kanopi cremona pontianak",
+    "harga kanopi per meter pontianak",
+    "pagar minimalis modern pontianak",
+    "jasa pasang kanopi pontianak",
   ],
   alternates: {
     canonical: "/",

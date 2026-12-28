@@ -453,6 +453,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
       "Kanopi model Cordoba rangka besi hollow hitam kokoh dengan lis talang bertingkat rapi dan pipa pembuangan air. Melayani survei ukur & pasang di Pontianak & Kubu Raya.",
     imageUrl: "/images/materials/kanopi-cordoba.jpg",
     featured: true,
+    seoSlug: "kanopi-cordoba-pontianak",
     updatedAt: "2026-12-28T07:21:55.000Z",
   },
   {
@@ -467,6 +468,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
       "Kanopi model Cremona rangka truss besi hollow motif segitiga/zig-zag yang kuat dan minimalis. Cocok untuk carport & teras rumah di Pontianak & Kubu Raya.",
     imageUrl: "/images/materials/kanopi-cremona.jpg",
     featured: true,
+    seoSlug: "kanopi-cremona-pontianak",
     updatedAt: "2026-12-28T07:21:55.000Z",
   },
   {
@@ -481,6 +483,7 @@ export const DEFAULT_PRODUCTS: MaterialProduct[] = [
       "Pagar besi geser (sliding) minimalis modern kombinasi expanded metal dan panel bawah doff hitam elegan, lengkap dengan pintu akses dan rel.",
     imageUrl: "/images/materials/pagar-minimalis-modern.jpg",
     featured: true,
+    seoSlug: "pagar-minimalis-pontianak",
     updatedAt: "2026-12-28T07:21:55.000Z",
   },
 ];

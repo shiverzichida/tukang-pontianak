@@ -11,7 +11,9 @@ import { getWaLink } from "@/lib/data";
 import { BUSINESS_INFO } from "@/lib/seoData";
 
 interface LiveMaterialPriceProps {
-  priceKey: keyof MaterialPrices;
+  priceKey?: keyof MaterialPrices;
+  staticPrice?: number;
+  productId?: string;
   secondaryPriceKey?: keyof MaterialPrices;
   secondaryLabel?: string;
   secondaryUnit?: string;
@@ -21,6 +23,8 @@ interface LiveMaterialPriceProps {
 
 export default function LiveMaterialPrice({
   priceKey,
+  staticPrice,
+  productId,
   secondaryPriceKey,
   secondaryLabel,
   secondaryUnit,
@@ -28,17 +32,36 @@ export default function LiveMaterialPrice({
   materialName,
 }: LiveMaterialPriceProps) {
   const [prices, setPrices] = useState<MaterialPrices>(DEFAULT_MATERIAL_PRICES);
+  const [productPrice, setProductPrice] = useState<number | null>(
+    staticPrice ?? null
+  );
 
   useEffect(() => {
-    fetch("/api/prices", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data) setPrices((prev) => ({ ...prev, ...data }));
-      })
-      .catch(() => {});
-  }, []);
+    if (priceKey) {
+      fetch("/api/prices", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data) setPrices((prev) => ({ ...prev, ...data }));
+        })
+        .catch(() => {});
+    }
+    if (productId) {
+      fetch("/api/products", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!Array.isArray(data)) return;
+          const found = data.find((p) => p?.id === productId);
+          if (found && typeof found.price === "number" && found.price > 0) {
+            setProductPrice(found.price);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [priceKey, productId]);
 
-  const mainPrice = prices[priceKey];
+  const mainPrice = priceKey
+    ? prices[priceKey]
+    : (productPrice ?? staticPrice ?? 0);
   const secondaryPrice = secondaryPriceKey ? prices[secondaryPriceKey] : null;
 
   const waHref = getWaLink(

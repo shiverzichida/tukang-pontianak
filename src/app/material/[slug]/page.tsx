@@ -185,6 +185,8 @@ export default async function MaterialDetailPage({
           <div className="space-y-6 lg:col-span-5">
             <LiveMaterialPrice
               priceKey={item.priceKey}
+              staticPrice={item.schemaPrice}
+              productId={item.productId}
               secondaryPriceKey={item.secondaryPriceKey}
               secondaryLabel={item.secondaryLabel}
               secondaryUnit={item.secondaryUnit}
