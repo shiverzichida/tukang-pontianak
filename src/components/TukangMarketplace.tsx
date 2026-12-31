@@ -27,7 +27,10 @@ import {
   X,
   Briefcase,
   Clock,
+  Box,
+  ExternalLink,
 } from "lucide-react";
+import { PORTFOLIO_PROJECTS } from "@/lib/portfolioData";
 import {
   SERVICE_CATEGORIES,
   FEATURED_PARTNERS,
@@ -755,6 +758,93 @@ Mohon dibantu carikan mitra tukang terbaik atau penawaran RAB-nya.`;
                   {item.duration}
                 </span>
                 <span className="text-[#FF791C]">{item.budget}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PORTOFOLIO PEKERJAAN HIGHLIGHT (SPOILER) */}
+      <section
+        id="portofolio"
+        className="mx-auto mb-10 max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <div className="rounded-3xl border border-[#073F32]/15 bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF7F0] px-3 py-1 text-xs font-bold text-[#FF791C]">
+                <Box className="h-3.5 w-3.5" />
+                Highlight Portofolio &amp; Desain 3D
+              </span>
+              <h2 className="mt-2 text-xl font-extrabold text-[#073F32] sm:text-2xl">
+                Portofolio Pekerjaan Kami
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm text-[#073F32]/75">
+                Contoh konsep desain interior &amp; model 3D interaktif yang
+                bisa langsung Anda putar sebelum pengerjaan di Pontianak.
+              </p>
+            </div>
+            <Link
+              href="/portofolio"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#073F32]/20 bg-[#F7F6F0] px-4 py-2 text-sm font-bold text-[#073F32] transition hover:bg-[#073F32] hover:text-white"
+            >
+              Lihat Semua Portofolio
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {PORTFOLIO_PROJECTS.slice(0, 1).map((project) => (
+            <div key={project.slug} className="mt-6">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {project.photos.map((photo) => (
+                  <Link
+                    key={photo.src}
+                    href={`/portofolio#${project.slug}`}
+                    className="group overflow-hidden rounded-2xl border border-[#073F32]/10 bg-[#F7F6F0]"
+                  >
+                    <div className="aspect-[3/2] overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl bg-[#F7F6F0] p-4 sm:flex-row sm:items-center sm:p-5">
+                <div>
+                  <p className="text-sm font-extrabold text-[#073F32] sm:text-base">
+                    {project.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#073F32]/75 sm:text-sm">
+                    {project.location} · {project.size} ·{" "}
+                    <strong className="text-[#FF791C]">{project.budget}</strong>
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.model3dUrl && (
+                    <a
+                      href={project.model3dUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#073F32] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#0b5443] sm:text-sm"
+                    >
+                      <Box className="h-4 w-4 text-[#FF791C]" />
+                      Buka Model 3D
+                      <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                    </a>
+                  )}
+                  <Link
+                    href={`/portofolio#${project.slug}`}
+                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#FF791C] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#e56812] sm:text-sm"
+                  >
+                    Detail Proyek
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           ))}

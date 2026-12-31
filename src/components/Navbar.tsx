@@ -12,6 +12,7 @@ export default function Navbar() {
     { label: "Beranda", href: "/#beranda" },
     { label: "Cari Tukang", href: "/#cari-tukang" },
     { label: "Jasa Renovasi", href: "/#layanan" },
+    { label: "Portofolio", href: "/portofolio" },
     { label: "Bahan Bangunan", href: "/material" },
     { label: "Simulator 3D", href: "/simulator" },
     { label: "Untuk Mitra", href: "/#daftar-mitra" },
